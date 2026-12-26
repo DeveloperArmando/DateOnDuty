@@ -85,8 +85,9 @@ export function ConfigBanner({ onDismiss }: ConfigBannerProps) {
       }
     }
 
-    tick() // primer tick inmediato (calcula elapsed real si viene de otra ruta)
+    // Antes del primer tick: si los 50s ya pasaron, tick() necesita intervalId para cancelarlo
     const intervalId = setInterval(tick, 1000)
+    tick() // primer tick inmediato (calcula elapsed real si viene de otra ruta)
 
     // Cleanup cancela el interval → si el componente se desmonta antes de 50s,
     // la flag NO se habrá escrito → el banner reaparece en la próxima sesión.
