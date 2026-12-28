@@ -2,7 +2,7 @@
 
 Calendario para personas con **turnos rotativos** (24x48, 12x36, 12x24, 48x48 o un esquema propio). Responde en segundos a dos preguntas: *¿qué turno me toca hoy?* y *¿qué turno me toca el día X?*
 
-Nació para un policía con rol 24x48 que calculaba sus turnos de memoria, y para que su familia y compañeros pudieran consultarlos sin preguntarle.
+Nació para una persona con rol 24x48 que calculaba sus turnos de memoria, y para que su familia y compañeros pudieran consultarlos sin preguntarle.
 
 **Demo:** <https://dateonduty.pages.dev>
 
@@ -10,9 +10,9 @@ Nació para un policía con rol 24x48 que calculaba sus turnos de memoria, y par
 
 ## Qué hace
 
-- **Calendario mensual** con una franja de color por cada turno activo: intensa el día que entras, se desvanece el día que sales.
+- **Calendario mensual** donde cada día es una línea de tiempo de 24 horas: el color llena solo las horas de turno, con la hora de entrada y la de salida; en blanco es descanso.
 - **Búsqueda por fecha**: elige cualquier día, pasado o futuro, y ve el estado de cada turno.
-- **Varios turnos a la vez**: el tuyo y hasta 10 más (pareja, compañeros), cada uno con su color.
+- **Varios turnos a la vez**: el tuyo y hasta 10 más (pareja, compañeros), cada uno con su color. La celda del mes muestra hasta 2 en el celular y 3 en escritorio.
 - **Compartir por enlace**: la configuración viaja en la URL (`?cfg=`); quien la recibe decide si la guarda como suya o como adicional.
 - **Sin cuenta ni servidor**: todo se calcula en el navegador y se guarda en `localStorage`.
 - Tema claro/oscuro, formato de hora 24h / 12h / militar, navegación por teclado y por gestos.
@@ -28,7 +28,7 @@ La primera versión es [`calendario-de-turno-laboral`](https://github.com/Develo
 | Hora de entrada y salida | No | Sí, con turnos que cruzan medianoche |
 | Consultar una fecha | Desplazarse por el año | Búsqueda directa |
 | Compartir | No | Enlace con la configuración |
-| Pruebas | No | 121 pruebas unitarias del motor de cálculo |
+| Pruebas | No | 121 pruebas unitarias de `core/` (36 del cálculo de turnos); las pantallas y el estado aún no tienen |
 
 La v2 conserva el comportamiento de la v1: una prueba compara ambos algoritmos día por día de 2020 a 2030 (`shift-calculator.test.ts`, "paridad con la v1").
 
@@ -63,8 +63,8 @@ cd app
 npm ci
 npm run dev          # servidor de desarrollo en http://localhost:5173
 npm run test         # pruebas unitarias
-npm run lint && npm run format:check && npm run typecheck
-npm run build        # build de producción
+npm run lint && npm run format:check
+npm run build        # revisa los tipos y genera el build de producción
 ```
 
 El mismo pipeline corre en GitHub Actions en cada push, y Cloudflare Pages publica una vista previa por rama ([`ci.yml`](.github/workflows/ci.yml)).
@@ -80,6 +80,7 @@ app/src/
 └── i18n/        Textos de la interfaz (español)
 docs/            PRD, arquitectura, decisiones, casos borde y especificaciones de diseño
 .claude/         Agentes y skills con los que se construyó el proyecto
+agents/          Copias anteriores de algunos de ellos
 ```
 
 ## Construido con asistencia de IA

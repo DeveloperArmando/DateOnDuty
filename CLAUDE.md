@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code in this repository. What the app does, setup and the folder tree are in `README.md`.
 
 ## Project Overview
 
-**DateOnDuty** is a frontend-only web app for rotating shift workers (24x48, 12x36, 12x24, 48x48, etc.) to visualize their work calendar, query any date, and share their schedule. No backend in MVP (v1.0) — all logic runs in the browser with localStorage as the only persistence.
+**DateOnDuty** is a frontend-only web app for rotating shift workers. No backend in MVP (v1.0): all logic runs in the browser with localStorage as the only persistence.
 
-The project is in **implementation phase**. Core Engine, stores, and the Calendar, Config, Search, Onboarding and Sharing features are implemented. Feedback (Formspree form) and the legal pages are still stubs — see `docs/action-plan.md`.
+Calendar, Config, Search, Onboarding and Sharing are implemented. Feedback (Formspree form) and the legal pages are stubs, the help overlay is a legend-only version (D-043), and cross-tab sync (US-010) is not wired: `useStorageEvent` exists but nothing uses it. See `docs/action-plan.md`.
 
 The authoritative references are:
 - `docs/DateOnDuty_PRD_v2.md` — product requirements and user stories
@@ -17,26 +17,19 @@ The authoritative references are:
 - `docs/design/animation-specs.md` — all animation/transition specs (durations, easings, keyframes). Source of truth over any component spec.
 - `docs/design/i18n-namespaces.md` — complete i18n key map for all 6 namespaces
 
-**Agent definitions:** role docs in `agents/`. Claude Code native agents in `.claude/agents/` (used automatically by Claude Code subagent invocations).
+**Agents and skills:** Claude Code loads the ones in `.claude/`. `agents/` holds earlier copies of two roles and five skills. The sample algorithm in `skill-core-engine` predates the current one; `core/shift-calculator` is the reference.
 
 ---
 
 ## Stack
 
-| Technology | Version | Role |
-|---|---|---|
-| React | 19.x | UI framework |
-| TypeScript | 5.x | Language (`strict: true`) |
-| Vite | 7.x | Build tool (SPA only, no SSR) |
-| Tailwind CSS | 4.x | Styling (dark mode via `dark` class on `<html>`) |
-| Zustand | 5.x | State management with `persist` middleware |
-| date-fns | 4.x | Date utilities (import individually, never as `* as`) |
-| React Router | 7.x | Client-side routing (`createBrowserRouter`) |
-| react-i18next | 15.x | i18n (all user-visible strings go through `t()`) |
-| @use-gesture/react | 10.x | Swipe gesture detection |
-| Vitest + React Testing Library | — | Testing |
-| ESLint + Prettier | — | Lint/format |
-| Husky + lint-staged | — | Pre-commit hooks |
+Versions are in `app/package.json`. Constraints that are not:
+
+- TypeScript with `strict: true`.
+- Vite 7.x, no downgrade to 6.x (D-039). SPA only, no SSR.
+- Tailwind CSS 4: dark mode via the `dark` class on `<html>`.
+- date-fns: import functions individually, never as `* as`.
+- React Router: `createBrowserRouter`.
 
 **Hosting:** Cloudflare Pages (static), project `dateonduty`. Production (`https://dateonduty.pages.dev`) deploys from `master`; every other branch gets a preview at `https://<branch-slug>.dateonduty.pages.dev`.
 
@@ -46,16 +39,20 @@ The authoritative references are:
 
 ## Common Commands
 
+Run from `app/` (there is no `package.json` at the root). Node 22, as in CI.
+
 ```bash
-npm run dev          # Start dev server
-npm run build        # Production build
+npm run dev          # Dev server on port 5173 (fails if the port is taken)
+npm run build        # tsc -b + production build: this is what checks types
 npm run preview      # Preview production build locally
-npm run lint         # ESLint
-npm run format:check # Prettier check
-npm run typecheck    # tsc --noEmit
-npm run test         # Vitest (all tests)
+npm run lint         # ESLint, zero warnings allowed
+npm run format:check # Prettier check (format:write to fix)
+npm run test         # Vitest (all tests; they only cover core/)
 npm run test path/to/file.test.ts  # Run single test file
 ```
+
+- `npm run typecheck` always passes: it runs `tsc --noEmit` on a `tsconfig.json` with only references. Use `npm run build` to check types.
+- `npm ci` does not install the Husky pre-commit hook: `.git` is one level above `app/`. Run lint and format yourself.
 
 CI (`.github/workflows/ci.yml`) runs `lint` → `format:check` → `typecheck` → `test` → `build` on every push, on any branch. All must pass before merging.
 
@@ -75,34 +72,21 @@ Core Engine   → Pure TypeScript functions (no React, no DOM, no localStorage)
 
 ### Project Structure
 
-```
-src/
-├── app/           # Root component, router config, global providers
-├── core/          # Pure TS functions only — shift calculator, shift format, URL encoder/decoder, WCAG contrast
-├── stores/        # Zustand stores: config-store, ui-store, theme-store
-├── features/      # Feature slices: calendar, config, search, sharing, onboarding, feedback, theme, legal
-│   └── <feature>/
-│       ├── components/
-│       ├── hooks/       (optional)
-│       └── index.ts     (barrel export)
-├── shared/        # Reusable components and hooks (Button, LoadingDots, ErrorMessage, useStorageEvent)
-├── i18n/          # react-i18next config + locales/es/*.json (one JSON per namespace)
-└── main.tsx
-```
+Code lives in `app/src/`; paths in this file are relative to it. Each `features/<feature>/` has `components/` and optionally `hooks/`. There are no barrel files: import from the component path with the `@/` alias. The theme has no feature folder: it is `stores/theme-store.ts` plus the toggle in `app/components/AppBar.tsx`.
 
-Every file under `core/` must have a sibling `.test.ts` file.
+Every file under `core/` must have a sibling `.test.ts` file (the URL encoder and decoder share `url-encoder.test.ts`).
 
 ---
 
 ## Key Architectural Rules
 
-### Core Engine (`src/core/`)
+### Core Engine (`core/`)
 - Functions are **pure**: `(config, date) → result`. No side effects, no imports from React/Zustand/browser APIs.
 - Shift calculation uses **modular arithmetic** (never iterate day-by-day from origin). `moduloPositivo(a, b) = ((a % b) + b) % b` to handle dates before origin.
 - All calculations treat 1 day = 24 absolute hours. No timezone adjustments, no DST.
-- UUID generation: `crypto.randomUUID()`.
 
-### Stores (`src/stores/`)
+### Stores (`stores/`)
+- UUID generation: `crypto.randomUUID()`, with the fallback in `config-store` for non-HTTPS dev access.
 - `config-store` and `theme-store` use Zustand `persist` middleware. `ui-store` is not persisted.
 - Business logic (shift calculations) stays in `core/`, not in stores.
 - No component reads/writes localStorage directly — always through stores or the three exceptions below.
@@ -112,10 +96,12 @@ Every file under `core/` must have a sibling `.test.ts` file.
 ### Data Schema (localStorage)
 | Key | Store | Content |
 |---|---|---|
-| `dod-configs` | `config-store` | `ShiftConfiguration[]` — first element is always the default config |
+| `dod-configs` | `config-store` | `{ configs: ShiftConfiguration[] }` — first element is always the default config; at most 10 additional ones |
 | `dod-preferences` | `theme-store` | `AppPreferences` (theme, firstDayOfWeek, gridLineColor) |
 | `dod-onboarding` | direct | `{ animationSeen: boolean, bannerSeen: boolean }` |
 | `dod-feedback-cooldown` | direct | `{ lastSentAt: number \| null }` |
+
+Zustand wraps the first two as `{ state, version }`.
 
 `entryTime` is always stored as `"HH:mm"` (24h). `cycleStartDate` is always ISO `"YYYY-MM-DD"`. `timeFormat` only affects display.
 
@@ -146,9 +132,9 @@ Dark mode is applied by adding/removing the `dark` class on `document.documentEl
 `@use-gesture/react` `useDrag` hook. Swipe threshold: 50px distance + 0.3 minimum velocity. Each swipe executes exactly one action. Always provide button controls as keyboard/desktop fallback.
 
 ### Onboarding Flags
-The `dod-onboarding` flag is saved ONLY after the 50-second timer completes. If the user closes the browser before 50 seconds, cleanup the `setTimeout` in the `useEffect` cleanup so the flag is not saved.
+`bannerSeen` is saved ONLY after the 50-second timer completes. If the user closes the browser before 50 seconds, the timer is cleared in the `useEffect` cleanup so the flag is not saved. `animationSeen` is saved when the 8-second swipe animation ends.
 
-### Feedback (Formspree)
+### Feedback (Formspree, not implemented yet)
 Endpoint: `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID}`. Use native `fetch` — no Axios. Cooldown is 60 seconds, stored in `dod-feedback-cooldown`.
 
 ### Security
@@ -157,15 +143,7 @@ Endpoint: `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID}`. Use nat
 - `VITE_FORMSPREE_ID` is set as an environment variable in Cloudflare Pages, not in the repo.
 
 ### Routes
-| Route | Description |
-|---|---|
-| `/` | Calendar (eager load, processes `?cfg=`) |
-| `/config` | Config management (lazy) |
-| `/config/:id` | Edit specific config (lazy) |
-| `/search` | Date search (lazy) |
-| `/feedback` | Feedback form (lazy) |
-| `/terms` | Terms & Conditions (lazy) |
-| `/privacy` | Privacy Policy (lazy) |
+Defined in `app/router.tsx`. `/` loads eagerly and processes `?cfg=`; every other route is lazy. `/search` accepts `?date=YYYY-MM-DD` and falls back to today if it is invalid (D-044).
 
 Use `<Link>` or `useNavigate` for internal navigation — never `<a href>`.
 
@@ -173,17 +151,16 @@ Use `<Link>` or `useNavigate` for internal navigation — never `<a href>`.
 
 ## Shift Calculation Algorithm
 
-Preset schemes resolve as: `24x48 → (24, 48)`, `12x36 → (12, 36)`, `12x24 → (12, 24)`, `48x48 → (48, 48)`. The list lives in one place, `PRESET_SCHEMES` in `core/shift-calculator/types.ts`; decoder, store and form derive from it. A new preset also needs its entry in `resolveScheme` (typed as `Record<PresetScheme, …>`, so it won't compile otherwise) and its `schemeXxXX` key in `i18n/locales/es/config.json`.
+Presets are named work x rest hours. The list lives in one place, `PRESET_SCHEMES` in `core/shift-calculator/types.ts`; decoder, store and form derive from it. A new preset also needs its entry in `resolveScheme` (typed as `Record<PresetScheme, …>`, so it won't compile otherwise) and its `schemeXxXX` key in `i18n/locales/es/config.json`.
+
+All math is in whole minutes, in UTC:
 
 ```
-cycleTotal = workHours + restHours
-origin = cycleStartDate + entryTime (absolute hours point)
-hoursFromOrigin = differenceInHours(origin, targetDayStart)
-positionInCycle = moduloPositivo(hoursFromOrigin, cycleTotal)
-
-if positionInCycle < workHours → in shift (check for entry/exit within the day)
-if positionInCycle >= workHours → off duty
+cycle    = (workHours + restHours) * 60
+position = moduloPositivo(targetDay 00:00 - (cycleStartDate + entryTime), cycle)
 ```
+
+From `position` it derives the minutes until the next entry and the next exit; an event belongs to the day if it falls in `[00:00, 24:00)`. With no event, `position < workHours * 60` means on duty, otherwise off duty.
 
 Result types: `{ type: "entry", time, exitTime? }`, `{ type: "exit", time, entryTime? }`, `{ type: "on_duty" }`, `{ type: "off_duty" }`.
 
