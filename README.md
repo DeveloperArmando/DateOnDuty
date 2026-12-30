@@ -91,6 +91,6 @@ Este proyecto también es un ejercicio de **desarrollo dirigido por especificaci
 - **Skills reutilizables** ([`.claude/skills/`](.claude/skills)): generar wireframes, especificar componentes, definir tokens de diseño, implementar un componente a partir de su especificación.
 - **Especificación antes que código**: [PRD](docs/DateOnDuty_PRD_v2.md), [arquitectura](docs/DateOnDuty_Architecture_v1.md), [especificaciones por componente](docs/design/component-specs) y [casos borde](docs/DOD_EDGE_CASES.md) resueltos por escrito.
 - **Memoria de decisiones**: cada decisión de producto o arquitectura queda en [`docs/DOD_DECISIONS_LOG.md`](docs/DOD_DECISIONS_LOG.md) con sus alternativas y su razón, para que ni una persona ni un agente la reabran sin contexto.
-- **Reglas del proyecto** en [`CLAUDE.md`](CLAUDE.md), que todo agente lee antes de tocar el código.
+- **Reglas del proyecto** en un `CLAUDE.md` que todo agente lee antes de tocar el código. Es un archivo de trabajo local y no se publica; las reglas de fondo están en la [arquitectura](docs/DateOnDuty_Architecture_v1.md).
 
 Lo aprendido en el camino: el código generado necesita la misma revisión que el escrito a mano. Una auditoría posterior encontró pruebas cuyo título decía una cosa y verificaban otra, y un caso (turnos de 12 horas) que el motor resolvía a medias; ambos están corregidos y documentados en el registro de decisiones (D-041 a D-046).
