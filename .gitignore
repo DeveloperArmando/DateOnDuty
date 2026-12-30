@@ -1,2 +1,7 @@
 **/.claude/settings.local.json
 .DS_Store
+
+# Notas de trabajo locales
+/CLAUDE.md
+/ESTADO.md
+/CHANGELOG.md
