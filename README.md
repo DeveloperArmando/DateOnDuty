@@ -94,3 +94,7 @@ Este proyecto también es un ejercicio de **desarrollo dirigido por especificaci
 - **Reglas del proyecto** en un `CLAUDE.md` que todo agente lee antes de tocar el código. Es un archivo de trabajo local y no se publica; las reglas de fondo están en la [arquitectura](docs/DateOnDuty_Architecture_v1.md).
 
 Lo aprendido en el camino: el código generado necesita la misma revisión que el escrito a mano. Una auditoría posterior encontró pruebas cuyo título decía una cosa y verificaban otra, y un caso (turnos de 12 horas) que el motor resolvía a medias; ambos están corregidos y documentados en el registro de decisiones (D-041 a D-046).
+
+## Licencia
+
+[MIT](LICENSE). La letra Overpass conserva su propia licencia, la [SIL Open Font License](app/src/assets/fonts/OFL-overpass.txt).

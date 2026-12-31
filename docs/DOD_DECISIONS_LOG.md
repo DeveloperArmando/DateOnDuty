@@ -465,3 +465,9 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 **Alternativas:** Confiar en lo guardado.
 **Razón:** Un dato dañado dejaba la app sin abrir, y recargar no lo arreglaba.
 **Consecuencias:** Los campos nuevos de `ShiftConfiguration` deben ser opcionales. `dod-configs-backup` y `dod-reloaded-at` (sesión) se suman a las claves del navegador.
+
+### D-059 — Licencia MIT y sin flujos de Claude en GitHub
+**Decisión:** El repo se publica con licencia MIT. Se quitan los flujos `claude.yml` y `claude-code-review.yml`; el CI es el único flujo propio.
+**Alternativas:** Dejar el repo sin licencia; conservar los flujos con la acción fijada por commit.
+**Razón:** Sin licencia nadie tiene permiso claro de reutilizar el código. Los flujos casi no se usaban y necesitaban una credencial.
+**Consecuencias:** Las revisiones con IA se hacen antes de subir los cambios, fuera de GitHub Actions.
