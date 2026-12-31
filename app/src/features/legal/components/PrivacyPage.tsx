@@ -1,15 +1,28 @@
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { PageHeader } from '@/shared/road/PageHeader'
+import { useGoBack } from '@/shared/road/useGoBack'
+
+const SECTIONS = ['phone', 'link', 'technical', 'support'] as const
 
 export default function PrivacyPage() {
-  const { t } = useTranslation()
+  const { t } = useTranslation('shift')
+  const goBack = useGoBack('/config')
+
   return (
-    <div className="mx-auto max-w-prose px-4 py-8 text-text-primary">
-      <h1 className="mb-4 text-2xl font-semibold">{t('pageTitle.privacy')}</h1>
-      <p className="mb-4 text-text-secondary">{t('comingSoon')}</p>
-      <Link to="/" className="text-interactive-primary underline">
-        {t('backToCalendar')}
-      </Link>
+    <div>
+      <PageHeader title={t('privacy.title')} fallback="/config" />
+      <div className="rd-body rd-text">
+        <p>{t('privacy.intro')}</p>
+        {SECTIONS.map((key) => (
+          <section key={key}>
+            <h2>{t(`privacy.${key}.title`)}</h2>
+            <p>{t(`privacy.${key}.text`)}</p>
+          </section>
+        ))}
+        <button type="button" className="rd-btn" onClick={goBack}>
+          {t('privacy.back')}
+        </button>
+      </div>
     </div>
   )
 }

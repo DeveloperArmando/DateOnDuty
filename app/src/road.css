@@ -799,6 +799,18 @@ html:has(.road) {
   background: var(--rd-ground);
 }
 
+/* ─── Texto corrido ───────────────────────────────────────────────────────── */
+.rd-text {
+  line-height: 1.3;
+}
+.rd-text h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.rd-text .rd-btn {
+  margin-top: auto;
+}
+
 /* ─── Hoja inferior ───────────────────────────────────────────────────────── */
 .rd-sheet {
   width: min(100%, 30rem);

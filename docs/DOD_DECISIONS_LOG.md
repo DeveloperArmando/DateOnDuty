@@ -441,3 +441,9 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 **Alternativas:** Dejar vacíos los días de otros meses; botón de compartir en Hoy.
 **Razón:** Hoy gana espacio para los letreros y el mes se lee completo sin deslizar.
 **Consecuencias:** En pantallas muy bajas, un mes de seis semanas aún se desliza un poco.
+
+### D-055 — Una sola página de «Privacidad y uso»
+**Decisión:** `/privacy` reúne privacidad y condiciones de uso en un texto corto, con acceso desde Mi turno. `/terms` redirige ahí.
+**Alternativas:** Dos páginas separadas; quitar ambas.
+**Razón:** Sin cuentas ni pagos no hacen falta términos aparte, pero quien comparte su enlace debe saber que lleva su horario.
+**Consecuencias:** Si se agregan cuentas o se guardan datos en un servidor, hay que escribir términos y aviso de privacidad completos antes de publicarlos.

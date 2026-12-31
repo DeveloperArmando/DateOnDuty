@@ -127,6 +127,27 @@
     "copyFailed": "No se pudo copiar. Usa el botón de WhatsApp.",
     "message": "Mi turno {{scheme}}: {{url}}"
   },
+  "privacy": {
+    "title": "Privacidad y uso",
+    "intro": "Esta app es gratuita y no pide cuenta, nombre ni correo.",
+    "phone": {
+      "title": "Tu turno se guarda en tu teléfono",
+      "text": "Si borras los datos del navegador, se borra."
+    },
+    "link": {
+      "title": "El enlace para compartir lleva tu horario",
+      "text": "Quien lo tenga puede verlo; mándalo solo a gente de confianza."
+    },
+    "technical": {
+      "title": "Datos técnicos",
+      "text": "La app está alojada en Cloudflare, que recibe datos de cada visita, como la dirección IP, y el contenido del enlace al abrirlo."
+    },
+    "support": {
+      "title": "Úsala como apoyo",
+      "text": "Es un proyecto independiente, sin relación con ninguna corporación ni empresa. Puede tener errores: si no coincide con tu rol oficial, manda el oficial. Cada quien la usa bajo su responsabilidad."
+    },
+    "back": "Volver a Mi turno"
+  },
   "received": {
     "title": "Te compartieron un turno",
     "keep": "Guardarlo como mío",

@@ -1,6 +1,6 @@
-import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Icon } from './Icon'
+import { useGoBack } from './useGoBack'
 
 interface PageHeaderProps {
   title: string
@@ -10,16 +10,11 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, fallback }: PageHeaderProps) {
   const { t } = useTranslation()
-  const navigate = useNavigate()
-  const { key } = useLocation()
+  const goBack = useGoBack(fallback)
 
   return (
     <header className="rd-header">
-      <button
-        type="button"
-        aria-label={t('back')}
-        onClick={() => (key === 'default' ? navigate(fallback) : navigate(-1))}
-      >
+      <button type="button" aria-label={t('back')} onClick={goBack}>
         <Icon name="left" size={28} />
       </button>
       <h1>{title}</h1>

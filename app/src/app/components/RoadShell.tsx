@@ -13,7 +13,7 @@ const TABS: { to: string; icon: IconName; key: string }[] = [
 ]
 
 /** Estas pantallas tienen su propio botón de volver y no llevan la barra inferior. */
-const WITHOUT_TABS = ['/config/edit', '/share']
+const WITHOUT_TABS = ['/config/edit', '/share', '/privacy']
 
 /** Armazón de la app: contenido y barra inferior, a la medida de un celular. */
 export function RoadShell() {

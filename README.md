@@ -6,7 +6,7 @@ Nació para una persona con rol 24x48 que calculaba sus turnos de memoria, y par
 
 **Demo:** <https://dateonduty.pages.dev>
 
-> **Estado:** en desarrollo. Hoy, Mes, Buscar, Mi turno y compartir por enlace están implementados, para una sola persona. Las pantallas de varias personas siguen en el código, sin ruta. Faltan el formulario de feedback y las páginas legales. Ver [`docs/action-plan.md`](docs/action-plan.md).
+> **Estado:** en desarrollo. Hoy, Mes, Buscar, Mi turno y compartir por enlace están implementados, para una sola persona. Las pantallas de varias personas siguen en el código, sin ruta. Falta el formulario de feedback. Ver [`docs/action-plan.md`](docs/action-plan.md).
 
 ## Qué hace
 

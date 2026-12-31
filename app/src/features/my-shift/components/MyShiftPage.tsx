@@ -11,7 +11,6 @@ import { useThemeStore } from '@/stores/theme-store'
 
 export default function MyShiftPage() {
   const { t } = useTranslation('shift')
-  const { t: tc } = useTranslation()
   const config = useMyShift()
   const updateConfig = useConfigStore((s) => s.updateConfig)
   const { firstDayOfWeek, setFirstDayOfWeek } = useThemeStore()
@@ -69,8 +68,7 @@ export default function MyShiftPage() {
           ]}
         />
         <p className="rd-legal">
-          <Link to="/terms">{tc('termsShort')}</Link>
-          <Link to="/privacy">{tc('privacyShort')}</Link>
+          <Link to="/privacy">{t('privacy.title')}</Link>
         </p>
       </div>
     </div>

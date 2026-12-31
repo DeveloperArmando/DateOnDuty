@@ -11,7 +11,6 @@ const MyShiftPage = lazy(() => import('@/features/my-shift/components/MyShiftPag
 const EditShiftPage = lazy(() => import('@/features/my-shift/components/EditShiftPage'))
 const SharePage = lazy(() => import('@/features/sharing/components/SharePage'))
 const FeedbackPage = lazy(() => import('@/features/feedback/components/FeedbackPage'))
-const TermsPage = lazy(() => import('@/features/legal/components/TermsPage'))
 const PrivacyPage = lazy(() => import('@/features/legal/components/PrivacyPage'))
 
 const page = (path: string, Page: React.ComponentType) => ({
@@ -37,7 +36,8 @@ export const router = createBrowserRouter([
       page('/config/edit', EditShiftPage),
       page('/share', SharePage),
       page('/feedback', FeedbackPage),
-      page('/terms', TermsPage),
+      // Términos y privacidad son una sola página (D-055)
+      { path: '/terms', element: <Navigate to="/privacy" replace /> },
       page('/privacy', PrivacyPage),
       { path: '*', element: <Navigate to="/" replace /> },
     ],
