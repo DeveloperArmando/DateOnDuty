@@ -25,6 +25,9 @@ interface UIStore {
   setViewDate: (year: number, month: number) => void
   /** Marca el inicio del onboarding para que el timer de ConfigBanner sobreviva navegaciones. */
   onboardingStartTime: number | null
+  /** Aviso breve que muestra el armazón ("Turno guardado"), o null. */
+  notice: string | null
+  setNotice: (notice: string | null) => void
   setOnboardingStartTime: (time: number) => void
 }
 
@@ -40,6 +43,8 @@ export const useUIStore = create<UIStore>()((set) => {
     expandedDay: null,
     helpActive: false,
     onboardingStartTime: null,
+    notice: null,
+    setNotice: (notice) => set({ notice }),
 
     navigateMonth: (delta) =>
       set((state) => {

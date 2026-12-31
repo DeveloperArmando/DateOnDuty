@@ -7,11 +7,12 @@ import configEs from './locales/es/config.json'
 import searchEs from './locales/es/search.json'
 import feedbackEs from './locales/es/feedback.json'
 import onboardingEs from './locales/es/onboarding.json'
+import shiftEs from './locales/es/shift.json'
 
 i18n.use(initReactI18next).init({
   lng: 'es',
   fallbackLng: 'es',
-  ns: ['common', 'calendar', 'config', 'search', 'feedback', 'onboarding'],
+  ns: ['common', 'calendar', 'config', 'search', 'feedback', 'onboarding', 'shift'],
   defaultNS: 'common',
   resources: {
     es: {
@@ -21,6 +22,7 @@ i18n.use(initReactI18next).init({
       search: searchEs,
       feedback: feedbackEs,
       onboarding: onboardingEs,
+      shift: shiftEs,
     },
   },
   interpolation: {

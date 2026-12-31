@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './road.css'
 import App from './App.tsx'
 
 // Aplicar el tema guardado antes del primer render para evitar el flash de

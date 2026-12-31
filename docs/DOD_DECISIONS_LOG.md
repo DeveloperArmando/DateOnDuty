@@ -1,7 +1,7 @@
 # DateOnDuty — Decisions Log
 
 **Proyecto:** DateOnDuty
-**Última actualización:** Noviembre 2026
+**Última actualización:** Diciembre 2026
 **Propósito:** Registro único de todas las decisiones del proyecto. Cualquier agente o persona que vaya a implementar algo debe leer este archivo antes de proponer alternativas — las decisiones aquí documentadas **no se reabren sin justificación explícita del Product Owner**.
 
 ---
@@ -417,3 +417,21 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 ---
 
 *Última entrada: D-050 — Noviembre 2026*
+
+### D-051 — Rediseño «Carretera de noche» para una sola persona
+**Decisión:** La app abre en **Hoy** (`/`) y tiene cuatro pestañas: Hoy, Mes (`/month`), Buscar (`/search`) y Mi turno (`/config`). Usa solo la configuración principal. Verde militar = entras, olivo = sales, verde oscuro = entras y sales el mismo día, azul = libre; «Entras» en amarillo y «Sales» en blanco. Se diseña a 384 px y se adapta desde 360 px. Los estilos viven en `src/road.css`, con la letra Overpass incluida en la app.
+**Alternativas:** Conservar el calendario como primera pantalla; mantener varias personas a la vista.
+**Razón:** La pregunta más frecuente es «¿qué me toca hoy?», y quien más la usa consulta un solo turno.
+**Consecuencias:** `features/calendar`, `features/config` y `features/onboarding` quedan sin ruta para una versión posterior; los turnos adicionales guardados no se borran. El tema claro y el color de las líneas dejan de ofrecerse. Reemplaza la presentación de D-047.
+
+### D-052 — Formato de 24 horas por defecto
+**Decisión:** Los turnos nuevos usan `24h`. En 12 horas, el cuadro del mes escribe «6:30p» (`formatShiftTime` con `cell`).
+**Alternativas:** Seguir con 12 h (D-048).
+**Razón:** Es la forma en que las personas usuarias dicen sus horas, y cabe en el cuadro del mes.
+**Consecuencias:** Reemplaza D-048. Quien ya tenía un turno guardado conserva su formato.
+
+### D-053 — Turno de ejemplo y recepción por enlace
+**Decisión:** La app abre siempre con un turno; el inicial lleva `isExample` y un aviso para poner el propio. Un enlace `?cfg=` se carga directo si solo existe el de ejemplo; si hay uno propio, se muestra y se pregunta antes de reemplazarlo.
+**Alternativas:** Pantalla de bienvenida; preguntar siempre.
+**Razón:** El uso esperado es recibir el turno de un compañero y verlo de inmediato.
+**Consecuencias:** `replaceDefault` cambia la configuración principal sin crear una adicional. `isExample` es opcional: los datos guardados antes siguen siendo válidos.

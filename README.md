@@ -6,14 +6,15 @@ Nació para una persona con rol 24x48 que calculaba sus turnos de memoria, y par
 
 **Demo:** <https://dateonduty.pages.dev>
 
-> **Estado:** en desarrollo. Calendario, configuración, búsqueda por fecha, onboarding y compartir por enlace están implementados. Faltan el formulario de feedback y las páginas legales. Ver [`docs/action-plan.md`](docs/action-plan.md).
+> **Estado:** en desarrollo. Hoy, Mes, Buscar, Mi turno y compartir por enlace están implementados, para una sola persona. Las pantallas de varias personas siguen en el código, sin ruta. Faltan el formulario de feedback y las páginas legales. Ver [`docs/action-plan.md`](docs/action-plan.md).
 
 ## Qué hace
 
-- **Calendario mensual** donde cada día es una línea de tiempo de 24 horas: el color llena solo las horas de turno, con la hora de entrada y la de salida; en blanco es descanso.
-- **Búsqueda por fecha**: elige cualquier día, pasado o futuro, y ve el estado de cada turno.
+- **Hoy**: un letrero de carretera dice si estás en turno o descansas, cuánto falta para salir o entrar y qué sigue en los próximos días.
+- **Mes**: un cuadro por día con «Entras» o «Sales» y su hora; el turno que cruza la medianoche une sus dos cuadros.
+- **Buscar**: gira las ruedas de día, mes y año, o usa un atajo, y ve qué te toca ese día.
 - **Varios turnos a la vez**: el tuyo y hasta 10 más (pareja, compañeros), cada uno con su color. La celda del mes muestra hasta 2 en el celular y 3 en escritorio.
-- **Compartir por enlace**: la configuración viaja en la URL (`?cfg=`); quien la recibe decide si la guarda como suya o como adicional.
+- **Compartir por enlace**: el turno viaja en la URL (`?cfg=`). Si quien lo abre no tiene uno propio, se carga directo; si ya tiene, decide si lo reemplaza.
 - **Sin cuenta ni servidor**: todo se calcula en el navegador y se guarda en `localStorage`.
 - Tema claro/oscuro, formato de hora 24h / 12h / militar, navegación por teclado y por gestos.
 
@@ -28,7 +29,7 @@ La primera versión es [`calendario-de-turno-laboral`](https://github.com/Develo
 | Hora de entrada y salida | No | Sí, con turnos que cruzan medianoche |
 | Consultar una fecha | Desplazarse por el año | Búsqueda directa |
 | Compartir | No | Enlace con la configuración |
-| Pruebas | No | 121 pruebas unitarias de `core/` (36 del cálculo de turnos); las pantallas y el estado aún no tienen |
+| Pruebas | No | 139 pruebas unitarias, casi todas de `core/`; las pantallas se revisan en navegador |
 
 La v2 conserva el comportamiento de la v1: una prueba compara ambos algoritmos día por día de 2020 a 2030 (`shift-calculator.test.ts`, "paridad con la v1").
 
@@ -75,7 +76,7 @@ El mismo pipeline corre en GitHub Actions en cada push, y Cloudflare Pages publi
 app/src/
 ├── core/        Motor de turnos, formato de horas, codificador de URL, contraste WCAG (puro, con pruebas)
 ├── stores/      Estado global: configuraciones, preferencias, interfaz
-├── features/    calendar · config · search · sharing · onboarding · feedback · legal
+├── features/    today · month · search · my-shift · sharing · feedback · legal (calendar, config y onboarding: sin ruta)
 ├── shared/      Componentes y utilidades reutilizables
 └── i18n/        Textos de la interfaz (español)
 docs/            PRD, arquitectura, decisiones, casos borde y especificaciones de diseño

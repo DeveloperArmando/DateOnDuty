@@ -10,6 +10,8 @@ export interface FormatShiftTimeOptions {
    * militar, "8a" / "8p" en 12h); con otros minutos usa el formato completo.
    */
   short?: boolean
+  /** Para el cuadro del mes: en 12h, minutos siempre y una sola letra ("6:30p"). */
+  cell?: boolean
 }
 
 /**
@@ -42,6 +44,7 @@ export function formatShiftTime(
   // 12h
   const period = h >= 12 ? 'PM' : 'AM'
   const h12 = h % 12 === 0 ? 12 : h % 12
+  if (options.cell) return `${h12}:${String(m).padStart(2, '0')}${h >= 12 ? 'p' : 'a'}`
   if (options.compact && m === 0) return `${h12} ${period}`
   return `${h12}:${String(m).padStart(2, '0')} ${period}`
 }

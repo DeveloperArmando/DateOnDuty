@@ -30,12 +30,13 @@ function createDefaultConfig(): ShiftConfiguration {
     id: generateId(),
     isDefault: true,
     name: null,
-    scheme: '24x48',
-    entryTime: '08:00',
-    timeFormat: '12h',
+    scheme: '12x24',
+    entryTime: '06:00',
+    timeFormat: '24h',
     cycleStartDate: todayISO(),
-    color: '#2563EB',
+    color: '#D9A94A',
     isActive: true,
+    isExample: true,
   }
 }
 
@@ -43,7 +44,7 @@ function createDefaultConfig(): ShiftConfiguration {
  * Convierte la representación string de esquema del payload URL al tipo ShiftScheme.
  * El decoder ya valida el string antes de llamar a esta función.
  */
-function parseScheme(s: string): ShiftScheme {
+export function schemeFromPayload(s: string): ShiftScheme {
   if (isPresetScheme(s)) return s
   const match = /^C(\d+):(\d+)$/.exec(s)
   if (match) {
@@ -67,6 +68,11 @@ interface ConfigStore {
 
   /** Actualiza campos de una config. La default no puede perder isActive ni isDefault. */
   updateConfig: (id: string, updates: Partial<ShiftConfiguration>) => void
+  /**
+   * Pone un turno recibido por enlace en lugar del actual. Conserva el formato de hora.
+   * La versión para una persona no guarda el anterior: la pantalla pide confirmar antes.
+   */
+  replaceDefault: (payload: SharedConfigPayload) => void
   /** Agrega una nueva config adicional. Límite: 10 adicionales. */
   addConfig: (config: Omit<ShiftConfiguration, 'id'>) => void
   /** Elimina una config. No tiene efecto sobre la config default. */
@@ -110,6 +116,22 @@ export const useConfigStore = create<ConfigStore>()(
               : updates
             return { ...c, ...safeUpdates }
           }),
+        })),
+
+      replaceDefault: (payload) =>
+        set((state) => ({
+          configs: state.configs.map((c) =>
+            c.isDefault
+              ? {
+                  ...c,
+                  scheme: schemeFromPayload(payload.s),
+                  entryTime: payload.e,
+                  cycleStartDate: payload.d,
+                  color: payload.c,
+                  isExample: undefined,
+                }
+              : c
+          ),
         })),
 
       addConfig: (config) =>
@@ -161,10 +183,10 @@ export const useConfigStore = create<ConfigStore>()(
             id: generateId(),
             isDefault: asDefault,
             name: asDefault ? null : name,
-            scheme: parseScheme(payload.s),
+            scheme: schemeFromPayload(payload.s),
             entryTime: payload.e,
             cycleStartDate: payload.d,
-            timeFormat: '12h',
+            timeFormat: '24h',
             color: payload.c,
             isActive: true,
           }

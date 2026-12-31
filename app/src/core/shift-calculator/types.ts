@@ -27,6 +27,8 @@ export interface ShiftConfiguration {
   cycleStartDate: string // "YYYY-MM-DD" ISO
   color: string // "#RRGGBB"
   isActive: boolean
+  /** Turno de ejemplo con el que abre la app; se quita al guardar o recibir uno propio. */
+  isExample?: boolean
 }
 
 /**

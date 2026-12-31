@@ -1,0 +1,136 @@
+{
+  "nav": {
+    "label": "Principal",
+    "today": "Hoy",
+    "month": "Mes",
+    "search": "Buscar",
+    "myShift": "Mi turno"
+  },
+
+  "share": "Compartir",
+  "todayIs": "Hoy, {{date}}",
+  "onDuty": "En turno",
+  "resting": "Descansas",
+  "free": "Libre",
+  "duty": "Turno",
+  "youEnter": "Entras",
+  "youLeave": "Sales",
+  "untilExit": "Faltan {{time}} para salir",
+  "untilExit_one": "Falta {{time}} para salir",
+  "untilEntry": "Entras en {{time}}",
+  "exampleNotice": "Turno de ejemplo. Pon el tuyo",
+
+  "duration": {
+    "days": "{{d}} días {{h}} h",
+    "hours": "{{h}} h",
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min"
+  },
+  "when": { "today": "hoy", "tomorrow": "mañana", "yesterday": "ayer" },
+  "moment": {
+    "entered": "Entraste {{when}}",
+    "left": "Saliste {{when}}",
+    "enter": "Entras {{when}}",
+    "leave": "Sales {{when}}"
+  },
+
+  "status": {
+    "entry": "entras {{time}}",
+    "exit": "sales {{time}}",
+    "entryExit": "entras {{entry}} y sales {{exit}}",
+    "exitEntry": "sales {{exit}} y entras {{entry}}",
+    "onDuty": "en turno todo el día",
+    "offDuty": "libre"
+  },
+
+  "month": {
+    "prev": "Mes anterior",
+    "next": "Mes siguiente",
+    "backToToday": "Volver a hoy",
+    "goTo": "Ir a otro mes",
+    "show": "Ver {{month}}"
+  },
+  "wheel": { "day": "Día", "month": "Mes", "year": "Año" },
+
+  "find": {
+    "today": "Es hoy",
+    "inDays_one": "Es mañana",
+    "inDays_many": "Faltan {{count}} días",
+    "inDays_other": "Faltan {{count}} días",
+    "daysAgo_one": "Fue ayer",
+    "daysAgo_many": "Hace {{count}} días",
+    "daysAgo_other": "Hace {{count}} días",
+    "goToday": "Hoy",
+    "nextSaturday": "Próximo sábado",
+    "nextEntry": "Próxima entrada",
+    "title": {
+      "entry": "Entras {{time}}",
+      "exit": "Sales {{time}}",
+      "entryExit": "Entras {{entry}}",
+      "exitEntry": "Sales {{exit}}",
+      "onDuty": "En turno",
+      "offDuty": "Descansas"
+    },
+    "detail": {
+      "leave": "Sales",
+      "leaveSameDay": "Sales el mismo día",
+      "enterAgain": "Vuelves a entrar el mismo día",
+      "startedOn": "Turno que empezó el",
+      "nextEntry": "Próxima entrada"
+    }
+  },
+
+  "field": {
+    "scheme": "Horas de trabajo x horas de descanso",
+    "workHours": "Horas de trabajo",
+    "restHours": "Horas de descanso",
+    "entryTime": "Hora de entrada",
+    "entryDay": "Día de entrada",
+    "color": "Color de la línea de horas",
+    "timeFormat": "Formato de hora",
+    "firstDay": "La semana empieza en"
+  },
+  "timeFormat": { "24h": "24 horas", "12h": "12 horas", "military": "Militar" },
+  "firstDay": { "sunday": "Domingo", "monday": "Lunes" },
+  "color": {
+    "current": "Color actual",
+    "amber": "Ámbar",
+    "blue": "Celeste",
+    "coral": "Coral",
+    "green": "Verde",
+    "gray": "Gris claro"
+  },
+
+  "mine": {
+    "title": "Mi turno",
+    "hours": "Trabajas {{work}} h y descansas {{rest}} h",
+    "change": "Cambiar mi turno",
+    "share": "Compartir mi turno"
+  },
+  "edit": {
+    "other": "Otro",
+    "hourBefore": "Una hora antes",
+    "hourAfter": "Una hora después",
+    "entryDayHelp": "Cualquier día que entres a esa hora.",
+    "preview": "Así quedan tus días",
+    "save": "Guardar",
+    "saved": "Turno guardado",
+    "hoursRange": "Escribe un número de {{min}} a {{max}} en las dos casillas."
+  },
+  "sharePage": {
+    "title": "Comparte tu turno",
+    "help": "Quien abra el enlace ve cuándo entras y cuándo sales, y puede guardarlo como suyo. No necesita cuenta.",
+    "whatsapp": "Enviar por WhatsApp",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "copyFailed": "No se pudo copiar. Usa el botón de WhatsApp.",
+    "message": "Mi turno {{scheme}}: {{url}}"
+  },
+  "received": {
+    "title": "Te compartieron un turno",
+    "keep": "Guardarlo como mío",
+    "discard": "Dejar el mío",
+    "loaded": "Turno cargado",
+    "warning": "Si lo guardas, reemplaza el turno que tienes ahora."
+  }
+}

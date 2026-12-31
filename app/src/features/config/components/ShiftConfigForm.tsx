@@ -96,7 +96,7 @@ export function ShiftConfigForm({ mode, isDefault, config }: ShiftConfigFormProp
   const [currentlyOnRest, setCurrentlyOnRest] = useState(false)
   const [nextShiftOffset, setNextShiftOffset] = useState(1)
   const [color, setColor] = useState(config?.color ?? '#2563EB')
-  const [timeFormat, setTimeFormat] = useState<TimeFormat>(config?.timeFormat ?? '12h')
+  const [timeFormat, setTimeFormat] = useState<TimeFormat>(config?.timeFormat ?? '24h')
 
   // Global preferences (only written when isDefault=true).
   // El tema no tiene copia local: se aplica al instante, igual que el botón del AppBar.
