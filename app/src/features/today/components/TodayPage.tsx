@@ -68,10 +68,6 @@ export default function TodayPage() {
   return (
     <div className="rd-today">
       <SharedShiftReceiver />
-      <Link to="/share" className="rd-share">
-        <Icon name="share" size={22} />
-        {t('share')}
-      </Link>
       <div className="rd-gantry">
         <section className={`rd-sign rd-${tone}`}>
           <p className="rd-date">{t('todayIs', { date: formatDate(today, "EEEE d 'de' MMMM") })}</p>

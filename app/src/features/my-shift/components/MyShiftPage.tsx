@@ -27,6 +27,10 @@ export default function MyShiftPage() {
         </section>
       </div>
       <div className="rd-panel">
+        <Link to="/share" className="rd-btn is-main">
+          <Icon name="share" />
+          {t('mine.share')}
+        </Link>
         <dl>
           <div>
             <dt>{t('field.entryTime')}</dt>
@@ -64,10 +68,6 @@ export default function MyShiftPage() {
             { value: 1, label: t('firstDay.monday') },
           ]}
         />
-        <Link to="/share" className="rd-btn is-main">
-          <Icon name="share" />
-          {t('mine.share')}
-        </Link>
         <p className="rd-legal">
           <Link to="/terms">{tc('termsShort')}</Link>
           <Link to="/privacy">{tc('privacyShort')}</Link>

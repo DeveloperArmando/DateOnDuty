@@ -435,3 +435,9 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 **Alternativas:** Pantalla de bienvenida; preguntar siempre.
 **Razón:** El uso esperado es recibir el turno de un compañero y verlo de inmediato.
 **Consecuencias:** `replaceDefault` cambia la configuración principal sin crear una adicional. `isExample` es opcional: los datos guardados antes siguen siendo válidos.
+
+### D-054 — Mes a pantalla completa, con días vecinos
+**Decisión:** Las semanas se reparten el alto entre el encabezado y la barra inferior. Se muestran semanas completas: los días del mes anterior y del siguiente van atenuados y también se pueden tocar. El rol pasa al pie, junto a «Entras» y «Sales». Deslizar a los lados cambia de mes (50 px con velocidad, o 100 px sin importar la velocidad). «Compartir» sale de Hoy y queda arriba en Mi turno.
+**Alternativas:** Dejar vacíos los días de otros meses; botón de compartir en Hoy.
+**Razón:** Hoy gana espacio para los letreros y el mes se lee completo sin deslizar.
+**Consecuencias:** En pantallas muy bajas, un mes de seis semanas aún se desliza un poco.
