@@ -13,10 +13,9 @@ Nació para una persona con rol 24x48 que calculaba sus turnos de memoria, y par
 - **Hoy**: un letrero de carretera dice si estás en turno o descansas, cuánto falta para salir o entrar y qué sigue en los próximos días.
 - **Mes**: un cuadro por día con «Entras» o «Sales» y su hora; el turno que cruza la medianoche une sus dos cuadros.
 - **Buscar**: gira las ruedas de día, mes y año, o usa un atajo, y ve qué te toca ese día.
-- **Varios turnos a la vez**: el tuyo y hasta 10 más (pareja, compañeros), cada uno con su color. La celda del mes muestra hasta 2 en el celular y 3 en escritorio.
 - **Compartir por enlace**: el turno viaja en la URL (`#cfg=`), que no se envía al servidor. Si quien lo abre no tiene uno propio, se carga directo; si ya tiene, decide si lo reemplaza.
 - **Sin cuenta ni servidor**: todo se calcula en el navegador y se guarda en `localStorage`.
-- Tema claro/oscuro, formato de hora 24h / 12h / militar, navegación por teclado y por gestos.
+- Formato de hora 24h / 12h / militar, navegación por teclado y por gestos.
 
 ## De la v1 a la v2
 
@@ -29,7 +28,7 @@ La primera versión es [`calendario-de-turno-laboral`](https://github.com/Develo
 | Hora de entrada y salida | No | Sí, con turnos que cruzan medianoche |
 | Consultar una fecha | Desplazarse por el año | Búsqueda directa |
 | Compartir | No | Enlace con la configuración |
-| Pruebas | No | 147 pruebas unitarias, casi todas de `core/`; las pantallas se revisan en navegador |
+| Pruebas | No | Pruebas automáticas, casi todas de `core/`; las pantallas se revisan en navegador |
 
 La v2 conserva el comportamiento de la v1: una prueba compara ambos algoritmos día por día de 2020 a 2030 (`shift-calculator.test.ts`, "paridad con la v1").
 
@@ -74,7 +73,7 @@ El mismo pipeline corre en GitHub Actions en cada push, y Cloudflare Pages publi
 
 ```
 app/src/
-├── core/        Motor de turnos, formato de horas, codificador de URL, contraste WCAG (puro, con pruebas)
+├── core/        Motor de turnos, formato de horas, codificador de URL, datos guardados, contraste WCAG (puro, con pruebas)
 ├── stores/      Estado global: configuraciones, preferencias, interfaz
 ├── features/    today · month · search · my-shift · sharing · feedback · legal (calendar, config y onboarding: sin ruta)
 ├── shared/      Componentes y utilidades reutilizables

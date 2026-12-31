@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { wallDate } from '@/core/shift-timeline/shift-timeline'
 import { encodeConfig } from '@/core/url-encoder/encoder'
@@ -37,6 +38,12 @@ export default function SharePage() {
         </section>
       </div>
       <div className="rd-panel">
+        {config.isExample && (
+          <Link to="/config/edit" className="rd-example is-inset">
+            {t('exampleNotice')}
+            <Icon name="right" size={22} />
+          </Link>
+        )}
         <p>{t('sharePage.help')}</p>
         <a
           className="rd-btn is-main"

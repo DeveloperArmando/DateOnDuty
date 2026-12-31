@@ -22,6 +22,8 @@ const COLORS = [
 const PREVIEW_DAYS = 5
 const MIN_HOURS = 12
 const MAX_HOURS = 72
+const MIN_YEAR = 2000
+const MAX_YEAR = 2100
 
 const inRange = (value: string) =>
   /^\d+$/.test(value) && Number(value) >= MIN_HOURS && Number(value) <= MAX_HOURS
@@ -55,6 +57,8 @@ export default function EditShiftPage() {
   const [showErrors, setShowErrors] = useState(false)
 
   const hoursOk = preset !== null || (inRange(work) && inRange(rest))
+  const entryYear = Number(entryDay.slice(0, 4))
+  const dayOk = entryYear >= MIN_YEAR && entryYear <= MAX_YEAR
   const scheme: ShiftScheme = preset ?? {
     type: 'custom',
     workHours: Number(work),
@@ -79,7 +83,7 @@ export default function EditShiftPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!hoursOk) {
+    if (!hoursOk || !dayOk) {
       setShowErrors(true)
       requestAnimationFrame(scrollToFirstError)
       return
@@ -93,7 +97,7 @@ export default function EditShiftPage() {
       isChosen: true,
     })
     setNotice(t('edit.saved'))
-    navigate('/')
+    navigate('/', { replace: true })
   }
 
   return (
@@ -174,7 +178,7 @@ export default function EditShiftPage() {
           </div>
         </div>
 
-        <div>
+        <div data-error={showErrors && !dayOk ? 'true' : undefined}>
           <label className="rd-label" htmlFor={`${id}-day`}>
             {t('field.entryDay')}
           </label>
@@ -188,6 +192,7 @@ export default function EditShiftPage() {
               type="date"
               value={entryDay}
               aria-describedby={`${id}-help`}
+              aria-invalid={showErrors && !dayOk}
               onClick={openPicker}
               onChange={(e) => {
                 if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) setEntryDay(e.target.value)
@@ -197,6 +202,11 @@ export default function EditShiftPage() {
           <p id={`${id}-help`} className="rd-help">
             {t('edit.entryDayHelp')}
           </p>
+          {showErrors && !dayOk && (
+            <p role="alert" className="rd-error">
+              {t('edit.dayRange', { min: MIN_YEAR, max: MAX_YEAR })}
+            </p>
+          )}
         </div>
 
         <div role="group" aria-label={t('field.color')}>
@@ -218,7 +228,7 @@ export default function EditShiftPage() {
           </div>
         </div>
 
-        {hoursOk && (
+        {hoursOk && dayOk && (
           <div>
             <p className="rd-label">{t('edit.preview')}</p>
             <DayCards config={draft} firstDate={entryDay} count={PREVIEW_DAYS} />

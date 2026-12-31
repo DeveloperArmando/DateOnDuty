@@ -27,6 +27,12 @@ export default function MyShiftPage() {
         </section>
       </div>
       <div className="rd-panel">
+        {config.isExample && (
+          <Link to="/config/edit" className="rd-example is-inset">
+            {t('exampleNotice')}
+            <Icon name="right" size={22} />
+          </Link>
+        )}
         <Link to="/share" className="rd-btn is-main">
           <Icon name="share" />
           {t('mine.share')}

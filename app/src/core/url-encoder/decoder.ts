@@ -37,16 +37,13 @@ export function isValidEntryTime(e: unknown): e is string {
 
 /**
  * Valida el campo `d` (cycleStartDate): "YYYY-MM-DD" con fecha real del calendario.
- * `Date.parse` no sirve aquí: acepta fechas imposibles como "2026-02-31" y las
- * desborda al mes siguiente. Se reconstruye la fecha y se compara campo a campo.
+ * `Date.parse` solo no basta: acepta fechas imposibles como "2026-02-31" y las
+ * desborda al mes siguiente. Se vuelve a escribir la fecha y debe quedar igual.
  */
 export function isValidDate(d: unknown): d is string {
   if (typeof d !== 'string' || !DATE_RE.test(d)) return false
-  const [year, month, day] = d.split('-').map(Number)
-  const date = new Date(Date.UTC(year, month - 1, day))
-  return (
-    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
-  )
+  const time = Date.parse(`${d}T00:00:00Z`)
+  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === d
 }
 
 /**

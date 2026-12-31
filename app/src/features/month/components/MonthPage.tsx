@@ -31,7 +31,11 @@ export default function MonthPage() {
   const config = useMyShift()
   const today = wallDate(useNow())
   const firstDayOfWeek = useThemeStore((s) => s.firstDayOfWeek)
-  const { currentMonth, currentYear, navigateMonth, goToToday, setViewDate } = useUIStore()
+  const { navigateMonth, goToToday, setViewDate, ...view } = useUIStore()
+  // Sin un mes elegido se muestra el de hoy, aunque la app siga abierta al cambiar de mes
+  const [currentYear, currentMonth] = view.followsToday
+    ? [Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1]
+    : [view.currentYear, view.currentMonth]
   const [picking, setPicking] = useState(false)
 
   const first = iso(currentYear, currentMonth, 1)
@@ -41,8 +45,7 @@ export default function MonthPage() {
   // Con el mouse, soltar un arrastre también cuenta como clic: no debe abrir un día.
   const dragged = useRef(false)
   const bind = useDrag(
-    ({ first: starts, last, tap, movement: [mx], velocity: [vx] }) => {
-      if (starts) dragged.current = false
+    ({ last, tap, movement: [mx], velocity: [vx] }) => {
       if (!tap && Math.abs(mx) > 10) dragged.current = true
       // Un gesto rápido y corto, o uno lento pero largo
       const distance = Math.abs(mx)
@@ -55,6 +58,10 @@ export default function MonthPage() {
     <div
       className="rd-month"
       {...bind()}
+      // Con el dedo no llega el clic que lo apagaría: cada toque empieza de cero
+      onPointerDownCapture={() => {
+        dragged.current = false
+      }}
       onClickCapture={(e) => {
         if (dragged.current) e.preventDefault()
         dragged.current = false

@@ -227,6 +227,9 @@ export const useConfigStore = create<ConfigStore>()(
       name: STORAGE_KEY,
       // Acepta datos de otra versión en vez de descartarlos; `merge` revisa que sirvan
       migrate: (saved) => saved as ConfigStore,
+      onRehydrateStorage: () => (_, error) => {
+        if (error) keepBackup()
+      },
       merge: (saved, initial) => {
         if (saved === undefined) return initial
         const { configs, damaged } = readSavedConfigs(

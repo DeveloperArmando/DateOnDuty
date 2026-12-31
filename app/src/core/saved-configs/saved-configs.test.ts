@@ -41,6 +41,11 @@ describe('readSavedConfigs', () => {
     expect(readSavedConfigs(saved, fallback)).toEqual({ configs: [fallback], damaged: true })
   })
 
+  it('conserva un año escrito con dos cifras, que la versión anterior permitía', () => {
+    const old = make({ cycleStartDate: '0026-03-10' })
+    expect(readSavedConfigs([old], fallback)).toEqual({ configs: [old], damaged: false })
+  })
+
   it('aparta solo el dañado', () => {
     const bad = make({ id: 'bad', isDefault: false, entryTime: '' })
     expect(readSavedConfigs([make(), bad, extra], fallback)).toEqual({

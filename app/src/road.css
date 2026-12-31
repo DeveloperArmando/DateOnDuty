@@ -818,6 +818,10 @@ html:has(.road) {
   margin-top: auto;
 }
 
+.rd-example.is-inset {
+  margin: 0;
+}
+
 /* ─── Elegir entre turnos guardados y pantalla de error ───────────────────── */
 .rd-choose section {
   display: grid;

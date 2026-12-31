@@ -116,6 +116,7 @@
     "preview": "Así quedan tus días",
     "save": "Guardar",
     "saved": "Turno guardado",
+    "dayRange": "Revisa el año: debe estar entre {{min}} y {{max}}.",
     "hoursRange": "Escribe un número de {{min}} a {{max}} en las dos casillas."
   },
   "sharePage": {
