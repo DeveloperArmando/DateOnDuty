@@ -55,7 +55,15 @@ export default function TodayPage() {
   // La línea de horas empieza ayer solo si el turno en curso viene de antes de hoy.
   const roadStart = onDuty && wallDate(current.start) < today ? shiftDate(today, -1) : today
   const firstSign = shiftDate(wallDate(after), 1)
-  const tone = onDuty ? toneOf(calculateShiftStatus(config, today)) : 'free'
+  // El color depende del día y no cambia al entrar o salir; lo que cambia es el mensaje.
+  const tone = toneOf(calculateShiftStatus(config, today))
+  const title = onDuty
+    ? 'onDuty'
+    : wallDate(next.start) === today
+      ? 'entersToday'
+      : wallDate(current.end) === today
+        ? 'alreadyLeft'
+        : 'resting'
 
   return (
     <div className="rd-today">
@@ -67,7 +75,7 @@ export default function TodayPage() {
       <div className="rd-gantry">
         <section className={`rd-sign rd-${tone}`}>
           <p className="rd-date">{t('todayIs', { date: formatDate(today, "EEEE d 'de' MMMM") })}</p>
-          <h1 className="rd-huge">{t(onDuty ? 'onDuty' : 'resting')}</h1>
+          <h1 className="rd-huge">{t(title)}</h1>
           <p className="rd-row">
             <span>
               {t(onDuty ? 'untilExit' : 'untilEntry', {

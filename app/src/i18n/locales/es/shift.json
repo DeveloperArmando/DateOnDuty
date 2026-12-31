@@ -11,6 +11,8 @@
   "todayIs": "Hoy, {{date}}",
   "onDuty": "En turno",
   "resting": "Descansas",
+  "entersToday": "Hoy entras",
+  "alreadyLeft": "Ya saliste",
   "free": "Libre",
   "duty": "Turno",
   "youEnter": "Entras",

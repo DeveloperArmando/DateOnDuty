@@ -29,7 +29,7 @@ La primera versión es [`calendario-de-turno-laboral`](https://github.com/Develo
 | Hora de entrada y salida | No | Sí, con turnos que cruzan medianoche |
 | Consultar una fecha | Desplazarse por el año | Búsqueda directa |
 | Compartir | No | Enlace con la configuración |
-| Pruebas | No | 139 pruebas unitarias, casi todas de `core/`; las pantallas se revisan en navegador |
+| Pruebas | No | 147 pruebas unitarias, casi todas de `core/`; las pantallas se revisan en navegador |
 
 La v2 conserva el comportamiento de la v1: una prueba compara ambos algoritmos día por día de 2020 a 2030 (`shift-calculator.test.ts`, "paridad con la v1").
 
