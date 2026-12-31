@@ -359,10 +359,10 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 **Consecuencias:** `describeShiftStatus` (`core/shift-format`) es la única fuente de verdad para describir un día; DayCell, DayExpandedPanel y SearchPage la consumen. Qué horas caben en la celda del calendario se decide en `features/calendar/utils/cellLabels.ts`.
 
 ### D-042 — Paridad con la v1 como prueba de regresión
-**Decisión:** La suite del core incluye una prueba que compara la v2 contra el algoritmo original de `calendario-de-turno-laboral` (ciclo de 3 días anclado al 2023-08-02) para todos los días de 2020 a 2030.
+**Decisión:** La suite del core incluye una prueba que compara la v2 contra el algoritmo original de `calendario-de-turno-laboral` (ciclo de 3 días, con una fecha de ejemplo) para todos los días de 2020 a 2030.
 **Alternativas:** Ninguna documentada.
-**Razón:** La v1 es la referencia validada por el usuario real (esquema 24x48). La configuración equivalente en la v2 es `24x48` con `cycleStartDate: 2023-08-01`.
-**Consecuencias:** Cualquier cambio al algoritmo que altere el calendario del usuario original rompe la suite.
+**Razón:** La v1 es la referencia validada por el usuario real (esquema 24x48). La configuración equivalente en la v2 es `24x48` con `cycleStartDate` un día antes de la fecha de referencia.
+**Consecuencias:** Cualquier cambio al algoritmo que altere ese ciclo rompe la suite.
 
 ### D-043 — HelpOverlay: versión de leyenda en el MVP
 **Decisión:** El botón [?] abre un BottomSheet/modal con la leyenda de gestos y elementos. Los badges numerados superpuestos a la UI (spec completa en `docs/design/component-specs/HelpOverlay.md`) quedan como mejora posterior.
@@ -447,3 +447,21 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 **Alternativas:** Dos páginas separadas; quitar ambas.
 **Razón:** Sin cuentas ni pagos no hacen falta términos aparte, pero quien comparte su enlace debe saber que lleva su horario.
 **Consecuencias:** Si se agregan cuentas o se guardan datos en un servidor, hay que escribir términos y aviso de privacidad completos antes de publicarlos.
+
+### D-056 — El turno compartido viaja después de `#`
+**Decisión:** El enlace es `/#cfg=…`. Los enlaces `?cfg=` se siguen leyendo. `public/_headers` agrega CSP, `Referrer-Policy: no-referrer` y protección contra marcos.
+**Alternativas:** Seguir con `?cfg=`; enlaces con caducidad, que sin servidor no protegen el dato.
+**Razón:** El navegador no envía al servidor lo que va después de `#`, así que el horario deja de llegar al alojamiento.
+**Consecuencias:** El enlace sigue siendo legible para quien lo reciba. Una versión anterior a esta no entiende `#cfg=`. Un servicio externo nuevo debe agregarse a la CSP.
+
+### D-057 — Quien guardó varios turnos elige el suyo
+**Decisión:** Si hay más de un turno guardado y ninguno confirmado, Hoy pregunta cuál es el propio y lleva a `/config/choose`. El elegido pasa a principal con `isChosen`; los demás se conservan.
+**Alternativas:** Elegir por la persona; mostrar solo el principal sin avisar.
+**Razón:** Antes, aceptar un enlace guardaba el turno como adicional, y esta versión solo muestra el principal: podía verse uno ajeno como propio.
+**Consecuencias:** `isChosen` es opcional; los datos anteriores siguen siendo válidos.
+
+### D-058 — Los datos guardados se revisan al abrir
+**Decisión:** `readSavedConfigs` aparta los turnos dañados; si falta el principal, entra el de ejemplo y se guarda una copia en `dod-configs-backup`. Los datos con otro número de versión se aceptan si son válidos. Un error inesperado muestra una pantalla con «Recargar», y una pestaña abierta durante una publicación se recarga sola una vez.
+**Alternativas:** Confiar en lo guardado.
+**Razón:** Un dato dañado dejaba la app sin abrir, y recargar no lo arreglaba.
+**Consecuencias:** Los campos nuevos de `ShiftConfiguration` deben ser opcionales. `dod-configs-backup` y `dod-reloaded-at` (sesión) se suman a las claves del navegador.

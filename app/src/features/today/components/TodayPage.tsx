@@ -15,7 +15,13 @@ import { HoursRoad } from '@/shared/road/HoursRoad'
 import { Icon } from '@/shared/road/Icon'
 import { Road } from '@/shared/road/Road'
 import { ShiftTimes } from '@/shared/road/ShiftTimes'
-import { formatDate, schemeLabel, toneOf, useMyShift } from '@/shared/road/shift-view'
+import {
+  formatDate,
+  schemeLabel,
+  toneOf,
+  useMustChoose,
+  useMyShift,
+} from '@/shared/road/shift-view'
 import { useNow } from '@/shared/road/useNow'
 
 const SIGNS_AHEAD = 3
@@ -26,6 +32,7 @@ const isSingular = (minutes: number) => minutes === 1 || Math.floor(minutes / 60
 export default function TodayPage() {
   const { t } = useTranslation('shift')
   const config = useMyShift()
+  const mustChoose = useMustChoose()
   const now = useNow()
 
   const today = wallDate(now)
@@ -94,9 +101,9 @@ export default function TodayPage() {
           <HoursRoad config={config} firstDate={roadStart} now={now} />
         </section>
       </div>
-      {config.isExample && (
-        <Link to="/config/edit" className="rd-example">
-          {t('exampleNotice')}
+      {(mustChoose || config.isExample) && (
+        <Link to={mustChoose ? '/config/choose' : '/config/edit'} className="rd-example">
+          {t(mustChoose ? 'choose.notice' : 'exampleNotice')}
           <Icon name="right" size={22} />
         </Link>
       )}

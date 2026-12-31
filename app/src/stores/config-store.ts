@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware'
 import { format } from 'date-fns'
 import { isPresetScheme } from '@/core/shift-calculator/types'
 import type { ShiftConfiguration, ShiftScheme } from '@/core/shift-calculator/types'
+import { readSavedConfigs } from '@/core/saved-configs/saved-configs'
 import type { SharedConfigPayload } from '@/core/url-encoder/types'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -53,6 +54,18 @@ export function schemeFromPayload(s: string): ShiftScheme {
   return '24x48' // fallback defensivo
 }
 
+const STORAGE_KEY = 'dod-configs'
+
+/** Copia tal cual lo guardado antes de que el siguiente cambio lo reemplace. */
+function keepBackup() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) localStorage.setItem(`${STORAGE_KEY}-backup`, raw)
+  } catch {
+    // Sin espacio o sin permiso: la app abre igual
+  }
+}
+
 /** Máximo de configuraciones adicionales (sin contar la default). */
 export const MAX_ADDITIONAL_CONFIGS = 10
 
@@ -84,6 +97,8 @@ interface ConfigStore {
    * - La anterior default pasa a adicional con isDefault=false, name=oldDefaultName.
    */
   promoteToDefault: (id: string, oldDefaultName: string) => void
+  /** La persona dice cuál es su turno: queda como principal y los demás se conservan. */
+  chooseShift: (id: string, oldDefaultName: string) => void
   /** Activa o desactiva una config. No tiene efecto sobre la config default. */
   toggleActive: (id: string) => void
   /**
@@ -129,6 +144,7 @@ export const useConfigStore = create<ConfigStore>()(
                   cycleStartDate: payload.d,
                   color: payload.c,
                   isExample: undefined,
+                  isChosen: true,
                 }
               : c
           ),
@@ -166,6 +182,11 @@ export const useConfigStore = create<ConfigStore>()(
           return { configs: [newDefault, ...rest] }
         }),
 
+      chooseShift: (id, oldDefaultName) => {
+        get().promoteToDefault(id, oldDefaultName)
+        get().updateConfig(id, { isExample: undefined, isChosen: true })
+      },
+
       toggleActive: (id) =>
         set((state) => ({
           configs: state.configs.map((c) =>
@@ -202,6 +223,19 @@ export const useConfigStore = create<ConfigStore>()(
           }
         }),
     }),
-    { name: 'dod-configs' }
+    {
+      name: STORAGE_KEY,
+      // Acepta datos de otra versión en vez de descartarlos; `merge` revisa que sirvan
+      migrate: (saved) => saved as ConfigStore,
+      merge: (saved, initial) => {
+        if (saved === undefined) return initial
+        const { configs, damaged } = readSavedConfigs(
+          (saved as Partial<ConfigStore> | null)?.configs,
+          initial.configs[0]
+        )
+        if (damaged) keepBackup()
+        return { ...initial, configs }
+      },
+    }
   )
 )

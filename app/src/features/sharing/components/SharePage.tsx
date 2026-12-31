@@ -14,7 +14,7 @@ export default function SharePage() {
   const today = wallDate(useNow())
   const setNotice = useUIStore((s) => s.setNotice)
 
-  const url = `${window.location.origin}/?cfg=${encodeURIComponent(encodeConfig(config))}`
+  const url = `${window.location.origin}/#cfg=${encodeURIComponent(encodeConfig(config))}`
   const message = t('sharePage.message', { scheme: schemeLabel(config.scheme), url })
 
   const copy = async () => {

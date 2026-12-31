@@ -30,6 +30,13 @@ export function useMyShift() {
   return useConfigStore((s) => s.configs.find((c) => c.isDefault)!)
 }
 
+/** Hay varios turnos guardados y la persona aún no ha dicho cuál es el suyo. */
+export function useMustChoose() {
+  return useConfigStore(
+    (s) => s.configs.length > 1 && !s.configs.find((c) => c.isDefault)!.isChosen
+  )
+}
+
 /** Fecha ISO con un patrón de date-fns en español. */
 export function formatDate(date: string, pattern: string): string {
   const [y, m, d] = date.split('-').map(Number)

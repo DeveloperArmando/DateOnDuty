@@ -12,6 +12,7 @@ import { useThemeStore } from '@/stores/theme-store'
 export default function MyShiftPage() {
   const { t } = useTranslation('shift')
   const config = useMyShift()
+  const hasOthers = useConfigStore((s) => s.configs.length > 1)
   const updateConfig = useConfigStore((s) => s.updateConfig)
   const { firstDayOfWeek, setFirstDayOfWeek } = useThemeStore()
   const { workHours, restHours } = resolveScheme(config.scheme)
@@ -49,6 +50,11 @@ export default function MyShiftPage() {
         <Link to="/config/edit" className="rd-btn">
           {t('mine.change')}
         </Link>
+        {hasOthers && (
+          <Link to="/config/choose" className="rd-btn">
+            {t('choose.open')}
+          </Link>
+        )}
         <Segmented<TimeFormat>
           label={t('field.timeFormat')}
           value={config.timeFormat}

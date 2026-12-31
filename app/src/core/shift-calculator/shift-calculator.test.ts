@@ -362,12 +362,12 @@ describe('calculateShiftStatus — entrada exactamente a medianoche', () => {
 
 // ─── Paridad con la v1 (calendario-de-turno-laboral) ─────────────────────────
 
-describe('paridad con la v1 — ciclo de 3 días anclado al 2023-08-02', () => {
-  // Algoritmo original de la v1 (script.js): días desde el 2 de agosto de 2023, módulo 3,
+describe('paridad con la v1 — ciclo de 3 días con fecha de ejemplo', () => {
+  // Algoritmo original de la v1 (script.js): días desde una fecha de referencia, módulo 3,
   // con índices 0 = sale, 1 = franco, 2 = entra.
   const V1_TURNS = ['exit', 'off_duty', 'entry'] as const
   const MS_PER_DAY = 24 * 60 * 60 * 1000
-  const v1Reference = Date.UTC(2023, 7, 2)
+  const v1Reference = Date.UTC(2020, 0, 1)
 
   function v1Turn(utcDay: number): (typeof V1_TURNS)[number] {
     const diffDays = Math.round((utcDay - v1Reference) / MS_PER_DAY)
@@ -375,7 +375,7 @@ describe('paridad con la v1 — ciclo de 3 días anclado al 2023-08-02', () => {
   }
 
   // Configuración equivalente en la v2: 24x48 cuyo ciclo inicia un día "entra" de la v1
-  const config = makeConfig({ scheme: '24x48', entryTime: '08:00', cycleStartDate: '2023-08-01' })
+  const config = makeConfig({ scheme: '24x48', entryTime: '08:00', cycleStartDate: '2019-12-31' })
 
   it('coincide con la v1 todos los días de 2020 a 2030', () => {
     const mismatches: string[] = []

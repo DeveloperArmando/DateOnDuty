@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { wallDate } from '@/core/shift-timeline/shift-timeline'
-import { decodeConfig } from '@/core/url-encoder/decoder'
+import { decodeConfig, findSharedConfig } from '@/core/url-encoder/decoder'
 import { encodeConfig } from '@/core/url-encoder/encoder'
 import { schemeFromPayload, useConfigStore } from '@/stores/config-store'
 import { useUIStore } from '@/stores/ui-store'
@@ -12,14 +12,14 @@ import { schemeLabel, useMyShift } from '@/shared/road/shift-view'
 import { useNow } from '@/shared/road/useNow'
 
 /**
- * Recibe un turno por enlace (`?cfg=`).
+ * Recibe un turno por enlace (`#cfg=`, o `?cfg=` en los anteriores).
  * - Sin turno propio todavía: se carga directo, para que la app abra ya lista.
  * - Con turno propio: se muestra y se pregunta antes de reemplazarlo.
  * - Enlace dañado: aviso, sin tocar nada.
  */
 export function SharedShiftReceiver() {
-  const [params] = useSearchParams()
-  const encoded = params.get('cfg')
+  const { search, hash } = useLocation()
+  const encoded = findSharedConfig(search, hash)
   return encoded ? <Receiver encoded={encoded} /> : null
 }
 

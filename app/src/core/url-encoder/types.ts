@@ -1,5 +1,5 @@
 /**
- * Payload mínimo que se serializa a Base64 para compartir via URL (?cfg=).
+ * Payload mínimo que se serializa a Base64 para compartir en la dirección (#cfg=).
  * Formato: btoa(JSON.stringify(payload))
  *
  * Campo `s` — esquema:

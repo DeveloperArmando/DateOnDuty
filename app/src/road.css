@@ -811,6 +811,24 @@ html:has(.road) {
   margin-top: auto;
 }
 
+/* ─── Elegir entre turnos guardados y pantalla de error ───────────────────── */
+.rd-choose section {
+  display: grid;
+  gap: 0.5rem;
+}
+.rd-choose h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.rd-failed {
+  min-height: 100dvh;
+  justify-content: center;
+}
+
 /* ─── Hoja inferior ───────────────────────────────────────────────────────── */
 .rd-sheet {
   width: min(100%, 30rem);

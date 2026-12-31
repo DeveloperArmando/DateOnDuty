@@ -14,7 +14,7 @@ Nació para una persona con rol 24x48 que calculaba sus turnos de memoria, y par
 - **Mes**: un cuadro por día con «Entras» o «Sales» y su hora; el turno que cruza la medianoche une sus dos cuadros.
 - **Buscar**: gira las ruedas de día, mes y año, o usa un atajo, y ve qué te toca ese día.
 - **Varios turnos a la vez**: el tuyo y hasta 10 más (pareja, compañeros), cada uno con su color. La celda del mes muestra hasta 2 en el celular y 3 en escritorio.
-- **Compartir por enlace**: el turno viaja en la URL (`?cfg=`). Si quien lo abre no tiene uno propio, se carga directo; si ya tiene, decide si lo reemplaza.
+- **Compartir por enlace**: el turno viaja en la URL (`#cfg=`), que no se envía al servidor. Si quien lo abre no tiene uno propio, se carga directo; si ya tiene, decide si lo reemplaza.
 - **Sin cuenta ni servidor**: todo se calcula en el navegador y se guarda en `localStorage`.
 - Tema claro/oscuro, formato de hora 24h / 12h / militar, navegación por teclado y por gestos.
 

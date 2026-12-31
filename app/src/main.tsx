@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './road.css'
 import App from './App.tsx'
+import { reloadOnUpdate } from '@/shared/utils/reload-on-update'
+
+reloadOnUpdate()
 
 // Aplicar el tema guardado antes del primer render para evitar el flash de
 // tema incorrecto (FOUC). El theme-store lo confirma después de hidratarse.

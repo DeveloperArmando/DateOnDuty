@@ -18,9 +18,9 @@ const own: ShiftConfiguration = {
 }
 const link = encodeConfig({ ...base, scheme: '12x36', entryTime: '07:00' })
 
-const open = (cfg: string) =>
+const open = (cfg: string, prefix = '#') =>
   render(
-    <MemoryRouter initialEntries={[`/?cfg=${encodeURIComponent(cfg)}`]}>
+    <MemoryRouter initialEntries={[`/${prefix}cfg=${encodeURIComponent(cfg)}`]}>
       <SharedShiftReceiver />
     </MemoryRouter>
   )
@@ -44,6 +44,11 @@ describe('SharedShiftReceiver', () => {
     expect(saved()).toMatchObject({ scheme: '12x36', entryTime: '07:00' })
     expect(saved().isExample).toBeUndefined()
     expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('sigue leyendo los enlaces anteriores', () => {
+    open(link, '?')
+    expect(saved()).toMatchObject({ scheme: '12x36', entryTime: '07:00' })
   })
 
   it('pregunta antes de reemplazar un turno propio y conserva el formato de hora', () => {

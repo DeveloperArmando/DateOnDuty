@@ -90,6 +90,7 @@ export default function EditShiftPage() {
       cycleStartDate: entryDay,
       color,
       isExample: undefined,
+      isChosen: true,
     })
     setNotice(t('edit.saved'))
     navigate('/')

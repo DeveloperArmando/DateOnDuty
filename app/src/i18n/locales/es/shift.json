@@ -129,24 +129,44 @@
   },
   "privacy": {
     "title": "Privacidad y uso",
-    "intro": "Esta app es gratuita y no pide cuenta, nombre ni correo.",
+    "intro": "Esta app es gratuita. No pide cuenta, nombre ni correo, y no usa anuncios ni herramientas para seguirte.",
     "phone": {
       "title": "Tu turno se guarda en tu teléfono",
-      "text": "Si borras los datos del navegador, se borra."
+      "text": "Quien hizo la app no lo recibe. Si borras los datos del navegador, se borra: guarda tu propio enlace como respaldo."
     },
     "link": {
       "title": "El enlace para compartir lleva tu horario",
-      "text": "Quien lo tenga puede verlo; mándalo solo a gente de confianza."
+      "text": "Quien lo tenga puede ver tus turnos de hoy y los que siguen. No caduca ni se puede anular: mándalo solo a gente de confianza y no lo publiques."
+    },
+    "rules": {
+      "title": "Si tu trabajo pide confidencialidad",
+      "text": "Revisa si puedes compartir tu horario, y comparte solo el tuyo."
     },
     "technical": {
       "title": "Datos técnicos",
-      "text": "La app está alojada en Cloudflare, que recibe datos de cada visita, como la dirección IP, y el contenido del enlace al abrirlo."
+      "text": "La app está alojada en Cloudflare, que recibe datos de cada visita, como la dirección IP."
     },
     "support": {
       "title": "Úsala como apoyo",
-      "text": "Es un proyecto independiente, sin relación con ninguna corporación ni empresa. Puede tener errores: si no coincide con tu rol oficial, manda el oficial. Cada quien la usa bajo su responsabilidad."
+      "text": "Es un proyecto independiente, sin relación con ninguna corporación ni empresa. Puede tener errores: confirma siempre con tu rol oficial, que es el que cuenta."
     },
+    "updated": "Si algo cambia, lo verás en esta página. Actualizada el 31 de diciembre de 2026.",
     "back": "Volver a Mi turno"
+  },
+  "choose": {
+    "notice": "Tienes varios turnos. ¿Cuál es el tuyo?",
+    "open": "Mis otros turnos guardados",
+    "title": "¿Cuál es tu turno?",
+    "help": "El que elijas se verá en toda la app. Los demás no se borran.",
+    "current": "El que ves ahora",
+    "previous": "Turno anterior",
+    "mine": "Este es el mío",
+    "done": "Listo, este es tu turno"
+  },
+  "failed": {
+    "title": "Algo falló",
+    "text": "Tu turno sigue guardado. Recarga para volver a intentarlo.",
+    "reload": "Recargar"
   },
   "received": {
     "title": "Te compartieron un turno",
