@@ -416,7 +416,6 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 
 ---
 
-*Última entrada: D-050 — Noviembre 2026*
 
 ### D-051 — Rediseño «Carretera de noche» para una sola persona
 **Decisión:** La app abre en **Hoy** (`/`) y tiene cuatro pestañas: Hoy, Mes (`/month`), Buscar (`/search`) y Mi turno (`/config`). Usa solo la configuración principal. Verde militar = entras, olivo = sales, verde oscuro = entras y sales el mismo día, azul = libre; «Entras» en amarillo y «Sales» en blanco. El color del letrero de Hoy depende del día, no de la hora: al entrar o salir solo cambia el mensaje («Hoy entras», «En turno», «Ya saliste»; «Descansas» queda para los días sin entrada ni salida). Se diseña a 384 px y se adapta desde 360 px. Los estilos viven en `src/road.css`, con la letra Overpass incluida en la app.

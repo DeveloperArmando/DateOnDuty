@@ -1,4 +1,7 @@
 # DateOnDuty — Casos Edge Analizados
+
+> **Documento de la primera versión (febrero de 2026).** La interfaz se rediseñó en diciembre de 2026. Si algo no coincide con la app, vale el [registro de decisiones](./DOD_DECISIONS_LOG.md), de D-051 en adelante.
+
 **Versión:** 1.0  
 **Fecha:** Febrero 2026  
 **Documento:** `/docs/EDGE_CASES.md`  

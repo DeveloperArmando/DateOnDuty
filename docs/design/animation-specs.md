@@ -1,5 +1,7 @@
 # DateOnDuty — Animation Specs v1.0
 
+> **Documento de la primera versión (febrero de 2026).** La interfaz se rediseñó en diciembre de 2026. Si algo no coincide con la app, vale el [registro de decisiones](../DOD_DECISIONS_LOG.md), de D-051 en adelante.
+
 **Rol:** UX/UI Designer Senior
 **Fecha:** Feb 2026
 **Estado:** Completo — listo para implementación
