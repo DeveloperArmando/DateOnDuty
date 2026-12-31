@@ -807,6 +807,13 @@ html:has(.road) {
   font-size: 1.25rem;
   font-weight: 800;
 }
+.rd-text section a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
 .rd-text .rd-btn {
   margin-top: auto;
 }

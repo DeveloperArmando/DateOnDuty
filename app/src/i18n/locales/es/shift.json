@@ -150,6 +150,10 @@
       "title": "Úsala como apoyo",
       "text": "Es un proyecto independiente, sin relación con ninguna corporación ni empresa. Puede tener errores: confirma siempre con tu rol oficial, que es el que cuenta."
     },
+    "contact": {
+      "title": "Contacto",
+      "text": "Dudas sobre la app o tus datos:"
+    },
     "updated": "Si algo cambia, lo verás en esta página. Actualizada el 31 de diciembre de 2026.",
     "back": "Volver a Mi turno"
   },
