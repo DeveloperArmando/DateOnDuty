@@ -18,15 +18,18 @@ function validateScheme(s: unknown): s is string {
   const match = CUSTOM_SCHEME_RE.exec(s)
   if (!match) return false
 
-  const w = parseInt(match[1], 10)
-  const r = parseInt(match[2], 10)
-  return w >= 12 && w <= 72 && r >= 12 && r <= 72
+  return isValidWorkRest(parseInt(match[1], 10)) && isValidWorkRest(parseInt(match[2], 10))
+}
+
+/** Horas de trabajo o de descanso de un esquema personalizado: entero entre 12 y 72. */
+export function isValidWorkRest(hours: unknown): hours is number {
+  return Number.isInteger(hours) && (hours as number) >= 12 && (hours as number) <= 72
 }
 
 /**
  * Valida el campo `e` (entryTime): "HH:mm" con horas 0–23 y minutos 0–59.
  */
-function validateEntryTime(e: unknown): e is string {
+export function isValidEntryTime(e: unknown): e is string {
   if (typeof e !== 'string' || !ENTRY_TIME_RE.test(e)) return false
   const [h, m] = e.split(':').map(Number)
   return h >= 0 && h <= 23 && m >= 0 && m <= 59
@@ -34,27 +37,32 @@ function validateEntryTime(e: unknown): e is string {
 
 /**
  * Valida el campo `d` (cycleStartDate): "YYYY-MM-DD" con fecha real del calendario.
- * `Date.parse` no sirve aquí: acepta fechas imposibles como "2026-02-31" y las
- * desborda al mes siguiente. Se reconstruye la fecha y se compara campo a campo.
+ * `Date.parse` solo no basta: acepta fechas imposibles como "2026-02-31" y las
+ * desborda al mes siguiente. Se vuelve a escribir la fecha y debe quedar igual.
  */
-function validateDate(d: unknown): d is string {
+export function isValidDate(d: unknown): d is string {
   if (typeof d !== 'string' || !DATE_RE.test(d)) return false
-  const [year, month, day] = d.split('-').map(Number)
-  const date = new Date(Date.UTC(year, month - 1, day))
-  return (
-    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
-  )
+  const time = Date.parse(`${d}T00:00:00Z`)
+  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === d
 }
 
 /**
  * Valida el campo `c` (color): "#RRGGBB".
  */
-function validateColor(c: unknown): c is string {
+export function isValidColor(c: unknown): c is string {
   return typeof c === 'string' && HEX_COLOR_RE.test(c)
 }
 
 /**
- * Decodifica el parámetro ?cfg= a un SharedConfigPayload validado.
+ * Busca el turno en la dirección. Va después de `#`, que el navegador no envía al servidor;
+ * los enlaces anteriores lo llevan en `?cfg=` y se siguen leyendo.
+ */
+export function findSharedConfig(search: string, hash: string): string | null {
+  return new URLSearchParams(hash.slice(1)).get('cfg') ?? new URLSearchParams(search).get('cfg')
+}
+
+/**
+ * Decodifica el valor de `cfg` a un SharedConfigPayload validado.
  * Lanza un Error descriptivo si cualquier campo falla la validación.
  * Usar siempre con try/catch — nunca procesar un payload inválido.
  */
@@ -76,13 +84,13 @@ export function decodeConfig(encoded: string): SharedConfigPayload {
   if (!validateScheme(p['s'])) {
     throw new Error('URL inválida: esquema de turno no reconocido')
   }
-  if (!validateEntryTime(p['e'])) {
+  if (!isValidEntryTime(p['e'])) {
     throw new Error('URL inválida: hora de entrada incorrecta')
   }
-  if (!validateDate(p['d'])) {
+  if (!isValidDate(p['d'])) {
     throw new Error('URL inválida: fecha de inicio de ciclo incorrecta')
   }
-  if (!validateColor(p['c'])) {
+  if (!isValidColor(p['c'])) {
     throw new Error('URL inválida: color hexadecimal incorrecto')
   }
 

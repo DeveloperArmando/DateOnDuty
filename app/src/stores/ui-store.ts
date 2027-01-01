@@ -5,6 +5,8 @@ import { create } from 'zustand'
 interface UIStore {
   currentMonth: number // 0–11
   currentYear: number
+  /** El mes a la vista es el actual, no uno elegido: debe avanzar con el calendario. */
+  followsToday: boolean
   /** Fecha del día expandido en vista detalle, o null si está cerrado. */
   expandedDay: string | null // "YYYY-MM-DD"
   helpActive: boolean
@@ -25,35 +27,45 @@ interface UIStore {
   setViewDate: (year: number, month: number) => void
   /** Marca el inicio del onboarding para que el timer de ConfigBanner sobreviva navegaciones. */
   onboardingStartTime: number | null
+  /** Aviso breve que muestra el armazón ("Turno guardado"), o null. */
+  notice: string | null
+  setNotice: (notice: string | null) => void
   setOnboardingStartTime: (time: number) => void
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
 
+function viewOf(date: Date) {
+  const now = new Date()
+  const [currentMonth, currentYear] = [date.getMonth(), date.getFullYear()]
+  return {
+    currentMonth,
+    currentYear,
+    followsToday: currentMonth === now.getMonth() && currentYear === now.getFullYear(),
+  }
+}
+
 // ui-store NO usa persist — el estado es transitorio por sesión.
 export const useUIStore = create<UIStore>()((set) => {
-  const now = new Date()
-
   return {
-    currentMonth: now.getMonth(),
-    currentYear: now.getFullYear(),
+    ...viewOf(new Date()),
     expandedDay: null,
     helpActive: false,
     onboardingStartTime: null,
+    notice: null,
+    setNotice: (notice) => set({ notice }),
 
     navigateMonth: (delta) =>
       set((state) => {
         // Date constructor normaliza automáticamente (ej: mes 13 → enero del año siguiente)
-        const date = new Date(state.currentYear, state.currentMonth + delta)
-        return { currentMonth: date.getMonth(), currentYear: date.getFullYear() }
+        const from = state.followsToday ? viewOf(new Date()) : state
+        return viewOf(new Date(from.currentYear, from.currentMonth + delta))
       }),
 
-    navigateYear: (delta) => set((state) => ({ currentYear: state.currentYear + delta })),
+    navigateYear: (delta) =>
+      set((state) => viewOf(new Date(state.currentYear + delta, state.currentMonth))),
 
-    goToToday: () => {
-      const today = new Date()
-      set({ currentMonth: today.getMonth(), currentYear: today.getFullYear() })
-    },
+    goToToday: () => set(viewOf(new Date())),
 
     setExpandedDay: (expandedDay) => set({ expandedDay }),
 
@@ -61,7 +73,7 @@ export const useUIStore = create<UIStore>()((set) => {
 
     closeHelp: () => set({ helpActive: false }),
 
-    setViewDate: (year, month) => set({ currentYear: year, currentMonth: month }),
+    setViewDate: (year, month) => set(viewOf(new Date(year, month))),
 
     setOnboardingStartTime: (time) => set({ onboardingStartTime: time }),
   }

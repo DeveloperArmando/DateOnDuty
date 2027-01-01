@@ -1,40 +1,41 @@
 # DateOnDuty
 
-Calendario para personas con **turnos rotativos** (24x48, 12x36, 12x24, 48x48 o un esquema propio). Responde en segundos a dos preguntas: *¿qué turno me toca hoy?* y *¿qué turno me toca el día X?*
+[![CI](https://github.com/DeveloperArmando/DateOnDuty/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/DeveloperArmando/DateOnDuty/actions/workflows/ci.yml)
 
-Nació para una persona con rol 24x48 que calculaba sus turnos de memoria, y para que su familia y compañeros pudieran consultarlos sin preguntarle.
+App web para personas con **turnos rotativos** (24x48, 12x36, 12x24, 48x48 o un esquema propio). Responde dos preguntas: *¿qué me toca hoy?* y *¿qué me toca el día X?*
 
-**Demo:** <https://dateonduty.pages.dev>
+**[Abrir la app](https://dateonduty.pages.dev)** · sin cuenta, gratis, pensada para el celular
 
-> **Estado:** en desarrollo. Calendario, configuración, búsqueda por fecha, onboarding y compartir por enlace están implementados. Faltan el formulario de feedback y las páginas legales. Ver [`docs/action-plan.md`](docs/action-plan.md).
+<p>
+  <img src="docs/capturas/hoy.png" width="250" alt="Pantalla Hoy: un letrero de carretera indica si hoy se entra, a qué hora y qué sigue en los próximos días">
+  <img src="docs/capturas/mes.png" width="250" alt="Pantalla Mes: calendario con las horas de entrada y salida de cada día">
+  <img src="docs/capturas/buscar.png" width="250" alt="Pantalla Buscar: ruedas de día, mes y año con el turno de la fecha elegida">
+</p>
+
+> **In English:** a mobile-first web app that tells rotating-shift workers whether they work on any given date. Built with React and TypeScript, with no backend. The shift engine is a pure, tested function. The project was developed with Claude Code from written specs and a public decision log.
+
+## Qué demuestra este proyecto
+
+- **Lógica separada de la interfaz.** El motor de turnos es una función pura, sin React ni navegador, y calcula cualquier fecha en tiempo constante.
+- **Pruebas que protegen el comportamiento.** Una de ellas compara el motor con el de la primera versión, día por día, de 2020 a 2030.
+- **Decisiones por escrito.** Cada decisión de producto o arquitectura tiene su razón y sus consecuencias en el [registro](docs/DOD_DECISIONS_LOG.md).
+- **Desarrollo con agentes de IA**, con roles, skills y especificaciones versionados. [Cómo se trabajó](#construido-con-asistencia-de-ia).
+
+La app no usa modelos de IA: la IA se usó para construirla.
 
 ## Qué hace
 
-- **Calendario mensual** donde cada día es una línea de tiempo de 24 horas: el color llena solo las horas de turno, con la hora de entrada y la de salida; en blanco es descanso.
-- **Búsqueda por fecha**: elige cualquier día, pasado o futuro, y ve el estado de cada turno.
-- **Varios turnos a la vez**: el tuyo y hasta 10 más (pareja, compañeros), cada uno con su color. La celda del mes muestra hasta 2 en el celular y 3 en escritorio.
-- **Compartir por enlace**: la configuración viaja en la URL (`?cfg=`); quien la recibe decide si la guarda como suya o como adicional.
-- **Sin cuenta ni servidor**: todo se calcula en el navegador y se guarda en `localStorage`.
-- Tema claro/oscuro, formato de hora 24h / 12h / militar, navegación por teclado y por gestos.
+- **Hoy:** un letrero de carretera dice si entras, sales o descansas, cuánto falta y qué sigue.
+- **Mes:** un cuadro por día con sus horas. El turno que cruza la medianoche une sus dos cuadros.
+- **Buscar:** eliges una fecha con ruedas o atajos y ves qué te toca.
+- **Mi turno:** cambias esquema, hora y día de entrada, color y formato de hora.
+- **Compartir:** un enlace lleva tu turno a otra persona, que puede guardarlo como suyo. No necesita cuenta.
 
-## De la v1 a la v2
+El turno se guarda en el navegador. En el enlace viaja después de `#`, una parte de la dirección que el navegador no envía al servidor. Quien tenga el enlace sí puede leerlo.
 
-La primera versión es [`calendario-de-turno-laboral`](https://github.com/DeveloperArmando/calendario-de-turno-laboral): HTML, CSS y ~120 líneas de JavaScript que pintan un año completo con un único rol fijo (ciclo de 3 días: *entra → sale → franco*).
-
-| | v1 | v2 (este repo) |
-|---|---|---|
-| Esquemas | Solo 24x48, fijo en el código | 24x48, 12x36, 12x24, 48x48 y personalizado (12–72 h) |
-| Fecha de referencia | Constante en el código | Configurable por el usuario |
-| Hora de entrada y salida | No | Sí, con turnos que cruzan medianoche |
-| Consultar una fecha | Desplazarse por el año | Búsqueda directa |
-| Compartir | No | Enlace con la configuración |
-| Pruebas | No | 121 pruebas unitarias de `core/` (36 del cálculo de turnos); las pantallas y el estado aún no tienen |
-
-La v2 conserva el comportamiento de la v1: una prueba compara ambos algoritmos día por día de 2020 a 2030 (`shift-calculator.test.ts`, "paridad con la v1").
+**Límites actuales:** muestra el turno de una sola persona, no registra faltas ni vacaciones y está solo en español. Falta el formulario de comentarios. El código conserva, sin ruta, las pantallas de la versión anterior para varias personas.
 
 ## Cómo se calcula un turno
-
-El motor (`app/src/core/shift-calculator`) es una función pura, sin dependencias de React ni del navegador:
 
 ```
 ciclo      = horas de trabajo + horas de descanso
@@ -42,17 +43,54 @@ origen     = fecha de inicio del ciclo + hora de entrada
 posición   = (minutos entre el origen y las 00:00 del día consultado) mod ciclo
 ```
 
-Con la posición se sabe, en tiempo constante y para cualquier fecha, si ese día hay entrada, salida, ambas, turno completo o descanso. No se itera día por día y las fechas anteriores al origen funcionan igual (módulo positivo). Los cálculos se hacen en UTC para que el horario de verano no desplace los turnos.
+La posición dice si ese día hay entrada, salida, ambas, turno completo o descanso. No se recorren los días uno por uno, y las fechas anteriores al origen funcionan igual. Todo se calcula en UTC para que el horario de verano no mueva los turnos.
 
-## Stack
+El código está en [`shift-calculator.ts`](app/src/core/shift-calculator/shift-calculator.ts) y sus pruebas en [`shift-calculator.test.ts`](app/src/core/shift-calculator/shift-calculator.test.ts).
 
-React 19 · TypeScript (estricto) · Vite 7 · Tailwind CSS 4 · Zustand 5 · React Router 7 · react-i18next · date-fns · Vitest
-
-Arquitectura en tres capas con dependencias en un solo sentido:
+## Arquitectura
 
 ```
 UI (componentes)  →  Estado (Zustand + localStorage)  →  Core (funciones puras)
 ```
+
+Las dependencias van en un solo sentido. **Stack:** React 19, TypeScript estricto, Vite 7, Tailwind CSS 4, Zustand 5, React Router 7, react-i18next, date-fns y Vitest. GitHub Actions revisa cada push, y Cloudflare Pages publica producción y una vista previa por rama.
+
+```
+app/src/
+├── core/        Motor de turnos, formato de horas, enlaces y datos guardados
+├── stores/      Estado global y persistencia
+├── features/    Pantallas: today, month, search, my-shift, sharing, legal
+├── shared/      Componentes y utilidades comunes
+└── i18n/        Textos de la interfaz
+docs/            Requisitos, arquitectura, decisiones y diseño
+.claude/         Agentes y skills de Claude Code
+```
+
+## De la v1 a la v2
+
+La [primera versión](https://github.com/DeveloperArmando/calendario-de-turno-laboral) era una página en HTML, CSS y JavaScript con un solo rol fijo en el código.
+
+| | v1 | v2 |
+|---|---|---|
+| Esquemas | Solo 24x48 | Cuatro predeterminados y uno propio de 12 a 72 h |
+| Fecha de inicio | Fija en el código | La elige cada persona |
+| Horas de entrada y salida | No | Sí, también al cruzar la medianoche |
+| Consultar una fecha | Recorrer el año | Búsqueda directa |
+| Compartir | No | Por enlace |
+| Pruebas automáticas | No | Sí |
+
+## Construido con asistencia de IA
+
+La mayor parte del código se escribió con Claude Code, y los commits lo indican como coautor. Yo definí el producto, tomé las decisiones y probé los resultados.
+
+1. **Especificar.** La primera versión partió de [requisitos](docs/DateOnDuty_PRD_v2.md), [arquitectura](docs/DateOnDuty_Architecture_v1.md) y [especificaciones por componente](docs/design/component-specs).
+2. **Delimitar.** [Agentes](.claude/agents) con un rol y un alcance, y [skills](.claude/skills) para tareas repetidas, como especificar o implementar un componente.
+3. **Recordar.** El [registro de decisiones](docs/DOD_DECISIONS_LOG.md) evita que una persona o un agente reabra un tema sin conocer su razón.
+4. **Verificar.** Lint, formato, pruebas y compilación en cada push, además de revisión en el navegador.
+
+**Qué falló y qué cambió.** Una auditoría, también asistida por IA, encontró que los turnos de 12 horas perdían la hora de salida y que dos pruebas verificaban algo distinto de lo que decía su título. El [PR #5](https://github.com/DeveloperArmando/DateOnDuty/pull/5) corrigió el motor y agregó la comparación con la v1. La lección: que las pruebas pasen no basta; también hay que revisar qué comprueban.
+
+El rediseño actual siguió un camino más corto: sus decisiones están en el registro (D-051 en adelante), sin especificaciones por pantalla. El [índice de documentos](docs/README.md) dice cuáles siguen vigentes.
 
 ## Desarrollo
 
@@ -61,36 +99,12 @@ Requiere Node 22.
 ```bash
 cd app
 npm ci
-npm run dev          # servidor de desarrollo en http://localhost:5173
-npm run test         # pruebas unitarias
-npm run lint && npm run format:check
-npm run build        # revisa los tipos y genera el build de producción
+npm run dev      # http://localhost:5173
+npm run test
+npm run lint
+npm run build    # revisa los tipos y compila
 ```
 
-El mismo pipeline corre en GitHub Actions en cada push, y Cloudflare Pages publica una vista previa por rama ([`ci.yml`](.github/workflows/ci.yml)).
+## Licencia
 
-## Estructura
-
-```
-app/src/
-├── core/        Motor de turnos, formato de horas, codificador de URL, contraste WCAG (puro, con pruebas)
-├── stores/      Estado global: configuraciones, preferencias, interfaz
-├── features/    calendar · config · search · sharing · onboarding · feedback · legal
-├── shared/      Componentes y utilidades reutilizables
-└── i18n/        Textos de la interfaz (español)
-docs/            PRD, arquitectura, decisiones, casos borde y especificaciones de diseño
-.claude/         Agentes y skills con los que se construyó el proyecto
-agents/          Copias anteriores de algunos de ellos
-```
-
-## Construido con asistencia de IA
-
-Este proyecto también es un ejercicio de **desarrollo dirigido por especificaciones con agentes de IA** (Claude Code). La IA no trabajó sobre un prompt suelto, sino sobre artefactos versionados en este repo:
-
-- **Roles como agentes** ([`.claude/agents/`](.claude/agents)): product owner, arquitecto, diseñador UX/UI, frontend, QA, DevOps, entre otros, cada uno con su alcance.
-- **Skills reutilizables** ([`.claude/skills/`](.claude/skills)): generar wireframes, especificar componentes, definir tokens de diseño, implementar un componente a partir de su especificación.
-- **Especificación antes que código**: [PRD](docs/DateOnDuty_PRD_v2.md), [arquitectura](docs/DateOnDuty_Architecture_v1.md), [especificaciones por componente](docs/design/component-specs) y [casos borde](docs/DOD_EDGE_CASES.md) resueltos por escrito.
-- **Memoria de decisiones**: cada decisión de producto o arquitectura queda en [`docs/DOD_DECISIONS_LOG.md`](docs/DOD_DECISIONS_LOG.md) con sus alternativas y su razón, para que ni una persona ni un agente la reabran sin contexto.
-- **Reglas del proyecto** en un `CLAUDE.md` que todo agente lee antes de tocar el código. Es un archivo de trabajo local y no se publica; las reglas de fondo están en la [arquitectura](docs/DateOnDuty_Architecture_v1.md).
-
-Lo aprendido en el camino: el código generado necesita la misma revisión que el escrito a mano. Una auditoría posterior encontró pruebas cuyo título decía una cosa y verificaban otra, y un caso (turnos de 12 horas) que el motor resolvía a medias; ambos están corregidos y documentados en el registro de decisiones (D-041 a D-046).
+[MIT](LICENSE). La letra Overpass conserva su licencia, la [SIL Open Font License](app/src/assets/fonts/OFL-overpass.txt).

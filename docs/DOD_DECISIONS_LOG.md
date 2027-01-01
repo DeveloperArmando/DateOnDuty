@@ -1,7 +1,7 @@
 # DateOnDuty — Decisions Log
 
 **Proyecto:** DateOnDuty
-**Última actualización:** Noviembre 2026
+**Última actualización:** Diciembre 2026
 **Propósito:** Registro único de todas las decisiones del proyecto. Cualquier agente o persona que vaya a implementar algo debe leer este archivo antes de proponer alternativas — las decisiones aquí documentadas **no se reabren sin justificación explícita del Product Owner**.
 
 ---
@@ -359,10 +359,10 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 **Consecuencias:** `describeShiftStatus` (`core/shift-format`) es la única fuente de verdad para describir un día; DayCell, DayExpandedPanel y SearchPage la consumen. Qué horas caben en la celda del calendario se decide en `features/calendar/utils/cellLabels.ts`.
 
 ### D-042 — Paridad con la v1 como prueba de regresión
-**Decisión:** La suite del core incluye una prueba que compara la v2 contra el algoritmo original de `calendario-de-turno-laboral` (ciclo de 3 días anclado al 2023-08-02) para todos los días de 2020 a 2030.
+**Decisión:** La suite del core incluye una prueba que compara la v2 contra el algoritmo original de `calendario-de-turno-laboral` (ciclo de 3 días, con una fecha de ejemplo) para todos los días de 2020 a 2030.
 **Alternativas:** Ninguna documentada.
-**Razón:** La v1 es la referencia validada por el usuario real (esquema 24x48). La configuración equivalente en la v2 es `24x48` con `cycleStartDate: 2023-08-01`.
-**Consecuencias:** Cualquier cambio al algoritmo que altere el calendario del usuario original rompe la suite.
+**Razón:** La v1 es la referencia validada por el usuario real (esquema 24x48). La configuración equivalente en la v2 es `24x48` con `cycleStartDate` un día antes de la fecha de referencia.
+**Consecuencias:** Cualquier cambio al algoritmo que altere ese ciclo rompe la suite.
 
 ### D-043 — HelpOverlay: versión de leyenda en el MVP
 **Decisión:** El botón [?] abre un BottomSheet/modal con la leyenda de gestos y elementos. Los badges numerados superpuestos a la UI (spec completa en `docs/design/component-specs/HelpOverlay.md`) quedan como mejora posterior.
@@ -416,4 +416,63 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 
 ---
 
-*Última entrada: D-050 — Noviembre 2026*
+
+### D-051 — Rediseño «Carretera de noche» para una sola persona
+**Decisión:** La app abre en **Hoy** (`/`) y tiene cuatro pestañas: Hoy, Mes (`/month`), Buscar (`/search`) y Mi turno (`/config`). Usa solo la configuración principal. Verde militar = entras, olivo = sales, verde oscuro = entras y sales el mismo día, azul = libre; «Entras» en amarillo y «Sales» en blanco. El color del letrero de Hoy depende del día, no de la hora: al entrar o salir solo cambia el mensaje («Hoy entras», «En turno», «Ya saliste»; «Descansas» queda para los días sin entrada ni salida). Se diseña a 384 px y se adapta desde 360 px. Los estilos viven en `src/road.css`, con la letra Overpass incluida en la app.
+**Alternativas:** Conservar el calendario como primera pantalla; mantener varias personas a la vista.
+**Razón:** La pregunta más frecuente es «¿qué me toca hoy?», y quien más la usa consulta un solo turno.
+**Consecuencias:** `features/calendar`, `features/config` y `features/onboarding` quedan sin ruta para una versión posterior; los turnos adicionales guardados no se borran. El tema claro y el color de las líneas dejan de ofrecerse. Reemplaza la presentación de D-047.
+
+### D-052 — Formato de 24 horas por defecto
+**Decisión:** Los turnos nuevos usan `24h`. En 12 horas, el cuadro del mes escribe «6:30p» (`formatShiftTime` con `cell`).
+**Alternativas:** Seguir con 12 h (D-048).
+**Razón:** Es la forma en que las personas usuarias dicen sus horas, y cabe en el cuadro del mes.
+**Consecuencias:** Reemplaza D-048. Quien ya tenía un turno guardado conserva su formato.
+
+### D-053 — Turno de ejemplo y recepción por enlace
+**Decisión:** La app abre siempre con un turno; el inicial lleva `isExample` y un aviso para poner el propio. Un enlace `?cfg=` se carga directo si solo existe el de ejemplo; si hay uno propio, se muestra y se pregunta antes de reemplazarlo.
+**Alternativas:** Pantalla de bienvenida; preguntar siempre.
+**Razón:** El uso esperado es recibir el turno de un compañero y verlo de inmediato.
+**Consecuencias:** `replaceDefault` cambia la configuración principal sin crear una adicional. `isExample` es opcional: los datos guardados antes siguen siendo válidos.
+
+### D-054 — Mes a pantalla completa, con días vecinos
+**Decisión:** Las semanas se reparten el alto entre el encabezado y la barra inferior. Se muestran semanas completas: los días del mes anterior y del siguiente van atenuados y también se pueden tocar. El rol pasa al pie, junto a «Entras» y «Sales». Deslizar a los lados cambia de mes (50 px con velocidad, o 100 px sin importar la velocidad). «Compartir» sale de Hoy y queda arriba en Mi turno.
+**Alternativas:** Dejar vacíos los días de otros meses; botón de compartir en Hoy.
+**Razón:** Hoy gana espacio para los letreros y el mes se lee completo sin deslizar.
+**Consecuencias:** En pantallas muy bajas, un mes de seis semanas aún se desliza un poco.
+
+### D-055 — Una sola página de «Privacidad y uso»
+**Decisión:** `/privacy` reúne privacidad y condiciones de uso en un texto corto, con acceso desde Mi turno. `/terms` redirige ahí.
+**Alternativas:** Dos páginas separadas; quitar ambas.
+**Razón:** Sin cuentas ni pagos no hacen falta términos aparte, pero quien comparte su enlace debe saber que lleva su horario.
+**Consecuencias:** Si se agregan cuentas o se guardan datos en un servidor, hay que escribir términos y aviso de privacidad completos antes de publicarlos.
+
+### D-056 — El turno compartido viaja después de `#`
+**Decisión:** El enlace es `/#cfg=…`. Los enlaces `?cfg=` se siguen leyendo. `public/_headers` agrega CSP, `Referrer-Policy: no-referrer` y protección contra marcos.
+**Alternativas:** Seguir con `?cfg=`; enlaces con caducidad, que sin servidor no protegen el dato.
+**Razón:** El navegador no envía al servidor lo que va después de `#`, así que el horario deja de llegar al alojamiento.
+**Consecuencias:** El enlace sigue siendo legible para quien lo reciba. Una versión anterior a esta no entiende `#cfg=`. Un servicio externo nuevo debe agregarse a la CSP.
+
+### D-057 — Quien guardó varios turnos elige el suyo
+**Decisión:** Si hay más de un turno guardado y ninguno confirmado, Hoy pregunta cuál es el propio y lleva a `/config/choose`. El elegido pasa a principal con `isChosen`; los demás se conservan.
+**Alternativas:** Elegir por la persona; mostrar solo el principal sin avisar.
+**Razón:** Antes, aceptar un enlace guardaba el turno como adicional, y esta versión solo muestra el principal: podía verse uno ajeno como propio.
+**Consecuencias:** `isChosen` es opcional; los datos anteriores siguen siendo válidos.
+
+### D-058 — Los datos guardados se revisan al abrir
+**Decisión:** `readSavedConfigs` aparta los turnos dañados; si falta el principal, entra el de ejemplo y se guarda una copia en `dod-configs-backup`. Los datos con otro número de versión se aceptan si son válidos. Un error inesperado muestra una pantalla con «Recargar», y una pestaña abierta durante una publicación se recarga sola una vez.
+**Alternativas:** Confiar en lo guardado.
+**Razón:** Un dato dañado dejaba la app sin abrir, y recargar no lo arreglaba.
+**Consecuencias:** Los campos nuevos de `ShiftConfiguration` deben ser opcionales. `dod-configs-backup` y `dod-reloaded-at` (sesión) se suman a las claves del navegador.
+
+### D-059 — Licencia MIT y sin flujos de Claude en GitHub
+**Decisión:** El repo se publica con licencia MIT. Se quitan los flujos `claude.yml` y `claude-code-review.yml`; el CI es el único flujo propio.
+**Alternativas:** Dejar el repo sin licencia; conservar los flujos con la acción fijada por commit.
+**Razón:** Sin licencia nadie tiene permiso claro de reutilizar el código. Los flujos casi no se usaban y necesitaban una credencial.
+**Consecuencias:** Las revisiones con IA se hacen antes de subir los cambios, fuera de GitHub Actions.
+
+### D-060 — Agentes y skills en un solo lugar
+**Decisión:** Se borra `agents/`, con copias anteriores de lo que vive en `.claude/agents/` y `.claude/skills/`, y la guía de cambios visuales, que describía un flujo en desuso.
+**Alternativas:** Conservarlas con una nota.
+**Razón:** Dos copias distintas de lo mismo confunden a quien lee el repo y a los agentes.
+**Consecuencias:** D-020 y D-021 se leen ahora sobre `.claude/`. Las versiones anteriores siguen en el historial.

@@ -110,7 +110,7 @@ Todos los artefactos son **texto/markdown** — implementación directa sin Figm
 ---
 
 # SKILLS DISPONIBLES
-Están en `agents/skills/`. Invocar cuando corresponda.
+Están en `.claude/skills/`. Invocar cuando corresponda.
 
 | Skill | Cuándo |
 |---|---|

@@ -89,3 +89,16 @@ describe('describeShiftStatus', () => {
     expect(describeShiftStatus({ type: 'off_duty' }, '24h')).toEqual({ key: 'offDuty', values: {} })
   })
 })
+
+describe('formatShiftTime con cell', () => {
+  it('en 12h usa una sola letra y conserva los minutos', () => {
+    expect(formatShiftTime('06:00', '12h', { cell: true })).toBe('6:00a')
+    expect(formatShiftTime('22:30', '12h', { cell: true })).toBe('10:30p')
+    expect(formatShiftTime('00:05', '12h', { cell: true })).toBe('12:05a')
+  })
+
+  it('no cambia 24h ni militar', () => {
+    expect(formatShiftTime('18:00', '24h', { cell: true })).toBe('18:00')
+    expect(formatShiftTime('18:00', 'military', { cell: true })).toBe('1800')
+  })
+})

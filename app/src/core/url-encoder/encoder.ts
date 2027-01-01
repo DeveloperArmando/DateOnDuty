@@ -2,7 +2,7 @@ import type { ShiftConfiguration } from '../shift-calculator/types'
 import type { SharedConfigPayload } from './types'
 
 /**
- * Convierte una ShiftConfiguration al string Base64 para el parámetro ?cfg=.
+ * Convierte una ShiftConfiguration al string Base64 para el enlace (#cfg=).
  * Solo incluye los campos necesarios para reconstruir el turno.
  */
 export function encodeConfig(config: ShiftConfiguration): string {

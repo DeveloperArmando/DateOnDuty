@@ -1,0 +1,881 @@
+/* Diseño «Carretera de noche» (D-051). Los colores del turno de la persona van en línea. */
+@font-face {
+  font-family: 'Overpass';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/overpass.woff2') format('woff2');
+}
+
+.road {
+  --rd-sky: #121e2a;
+  --rd-ground: #1b2523;
+  --rd-asphalt: #2a3136;
+  --rd-line: #aeb9b4;
+  --rd-ink: #e8ebe4;
+  --rd-dark: #14181b;
+  --rd-gray: #6f7c80;
+  --rd-amber: #d9a94a;
+  --rd-bar: #0d151c;
+  --rd-in: #ffe391;
+  --rd-out: #ffffff;
+  --rd-tabs-h: calc(5.125rem + env(safe-area-inset-bottom));
+
+  /* Las páginas que aún usan los tokens anteriores toman esta paleta */
+  --color-surface-base: var(--rd-ground);
+  --color-surface-elevated: var(--rd-asphalt);
+  --color-text-primary: var(--rd-ink);
+  --color-text-secondary: var(--rd-line);
+  --color-interactive-secondary-text: var(--rd-amber);
+  --color-border-default: var(--rd-gray);
+
+  display: flex;
+  flex-direction: column;
+  max-width: 30rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--rd-ground);
+  color: var(--rd-ink);
+  font-family: 'Overpass', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+html:has(.road) {
+  background: var(--rd-bar);
+}
+.road.has-tabs {
+  padding-bottom: var(--rd-tabs-h);
+}
+.road main,
+.road main > div,
+.road main > form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.road :is(a, button, input, [role='spinbutton']):focus-visible {
+  outline: 3px solid var(--rd-ink);
+  outline-offset: 2px;
+}
+.road button {
+  cursor: pointer;
+}
+
+/* ─── Barra inferior y avisos ─────────────────────────────────────────────── */
+.rd-tabs {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  width: min(100%, 30rem);
+  min-height: var(--rd-tabs-h);
+  padding: 0 0.375rem calc(0.25rem + env(safe-area-inset-bottom));
+  border-top: 4px solid var(--rd-gray);
+  background: var(--rd-bar);
+  transform: translateX(-50%);
+}
+.rd-tabs a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 6px 3px;
+  padding-top: 4px;
+  border-radius: 12px;
+  font-size: min(0.875rem, 4vw);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.rd-tabs .active {
+  background: var(--rd-amber);
+  color: var(--rd-dark);
+}
+.rd-notice-box {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--rd-tabs-h) + 0.875rem);
+  left: 0;
+  z-index: 30;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0 1.125rem;
+  pointer-events: none;
+}
+.rd-notice {
+  padding: 0.875rem 1rem 0.625rem;
+  border-radius: 12px;
+  background: var(--rd-ink);
+  color: var(--rd-dark);
+  font-weight: 700;
+}
+
+/* ─── Letreros ────────────────────────────────────────────────────────────── */
+.rd-in {
+  color: var(--rd-in);
+}
+.rd-out {
+  color: var(--rd-out);
+}
+.rd-entry {
+  --rd-tone: #3f4a26;
+}
+.rd-exit {
+  --rd-tone: #6f7a47;
+  --rd-line: #dde2d3;
+  color: #fff;
+}
+.rd-both {
+  --rd-tone: #102a2c;
+}
+.rd-free {
+  --rd-tone: #2b4663;
+}
+.rd-sign {
+  position: relative;
+  display: block;
+  padding: 0.875rem 1rem;
+  border: 3px solid var(--rd-line);
+  border-radius: 12px;
+  outline: 3px solid var(--rd-tone);
+  background: var(--rd-tone);
+}
+.rd-date {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.rd-huge,
+.rd-big {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.rd-huge {
+  margin-top: 0.25rem;
+  font-size: min(3.75rem, 15.6vw);
+  line-height: 1.05;
+}
+.rd-big {
+  margin-top: 0.375rem;
+  font-size: min(2.625rem, 10.9vw);
+  line-height: 1.1;
+}
+.rd-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+}
+.rd-plate {
+  padding: 3px 0.5rem 0;
+  border: 2px solid var(--rd-line);
+  border-radius: 6px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.rd-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.rd-two > * + * {
+  padding-left: 0.75rem;
+}
+.rd-two b {
+  display: block;
+  font-size: min(1.9375rem, 8vw);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.rd-sign > .rd-two {
+  margin: 0.5rem 0 0.625rem;
+}
+.rd-hours {
+  position: relative;
+  height: 30px;
+  margin: 0 -1rem;
+  border-block: 2px solid var(--rd-line);
+  background: var(--rd-asphalt);
+}
+.rd-hours i {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  border: 1.5px solid var(--rd-ink);
+  border-radius: 3px;
+}
+.rd-hours u {
+  position: absolute;
+  top: -2px;
+  bottom: -26px;
+  left: 50%;
+  border-left: 2px dashed var(--rd-ink);
+}
+.rd-hours s {
+  position: absolute;
+  top: -7px;
+  bottom: -7px;
+  width: 6px;
+  margin-left: -3px;
+  border: 1px solid var(--rd-dark);
+  border-radius: 3px;
+  background: var(--rd-ink);
+}
+.rd-days {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+.rd-line {
+  display: block;
+}
+
+/* Letrero sobre dos postes, con el suelo debajo */
+.rd-posts {
+  position: relative;
+  padding: 1.125rem 1.125rem 1.75rem;
+  border-bottom: 3px solid var(--rd-gray);
+  background:
+    linear-gradient(var(--rd-gray), var(--rd-gray)) 17% 100% / 8px 60% no-repeat,
+    linear-gradient(var(--rd-gray), var(--rd-gray)) 83% 100% / 8px 60% no-repeat,
+    var(--rd-sky);
+}
+.rd-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.75rem 1.125rem 1.25rem;
+}
+
+/* ─── Hoy ─────────────────────────────────────────────────────────────────── */
+.rd-today {
+  background: linear-gradient(var(--rd-sky) 28rem, var(--rd-ground) 28rem);
+}
+.rd-gantry {
+  margin-top: 0.625rem;
+  padding: 14px 1.125rem 0;
+  border-top: 14px solid var(--rd-gray);
+  background:
+    linear-gradient(var(--rd-gray), var(--rd-gray)) 10px 0 / 8px 100% no-repeat,
+    linear-gradient(var(--rd-gray), var(--rd-gray)) calc(100% - 10px) 0 / 8px 100% no-repeat;
+}
+.rd-example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 1.125rem 0;
+  padding: 0.75rem 1rem 0.625rem;
+  border-radius: 12px;
+  background: var(--rd-amber);
+  color: var(--rd-dark);
+  font-weight: 700;
+}
+.rd-scene {
+  position: relative;
+  display: flex;
+  flex: 1;
+  margin-top: 1.25rem;
+}
+.rd-road {
+  position: absolute;
+  top: 3rem;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 3rem);
+}
+.rd-scene ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  justify-content: space-evenly;
+  gap: 0.875rem;
+  padding: 0.25rem 1.125rem 1.5rem;
+}
+.rd-scene li {
+  position: relative;
+  align-self: flex-end;
+  min-width: 9.75rem;
+}
+.rd-scene li:nth-child(2) {
+  align-self: flex-start;
+  min-width: 8.625rem;
+}
+.rd-scene li:nth-child(3) {
+  min-width: 7.375rem;
+}
+.rd-scene li::before {
+  position: absolute;
+  top: 50%;
+  bottom: -1.75rem;
+  left: 50%;
+  width: 8px;
+  border: 1.5px solid var(--rd-bar);
+  background: var(--rd-gray);
+  content: '';
+}
+.rd-scene .rd-sign {
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 1.4375rem;
+  font-weight: 800;
+  line-height: 1.12;
+}
+.rd-scene li:nth-child(2) .rd-sign {
+  font-size: 1.25rem;
+}
+.rd-scene li:nth-child(3) .rd-sign {
+  font-size: 1.0625rem;
+}
+.rd-small {
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* ─── Mes ─────────────────────────────────────────────────────────────────── */
+.rd-month {
+  touch-action: pan-y;
+  user-select: none;
+}
+.rd-month > header {
+  display: flex;
+  align-items: center;
+  padding: 0.25rem;
+  background: var(--rd-sky);
+}
+.rd-month > header > button {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 3rem;
+  place-items: center;
+}
+.rd-month h1 {
+  flex: 1;
+  min-width: 0;
+}
+.rd-month h1 button {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  margin: 0 auto;
+  /* El ícono de la derecha no cuenta para centrar el nombre */
+  padding: 4px 0 0 1.5rem;
+  font-size: min(1.625rem, 6.6vw);
+  font-weight: 800;
+  white-space: nowrap;
+}
+/* Las semanas se reparten el alto libre entre el encabezado y el pie */
+.rd-weekrow {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+.rd-weekrow .rd-week {
+  flex: 1;
+}
+.rd-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.rd-weekdays {
+  padding: 0.3125rem 0 0.125rem;
+  font-size: min(0.9375rem, 4.2vw);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+.rd-day {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin: 0 2px;
+  padding: 2px 0 0;
+  border: 2px solid var(--rd-line);
+  border-radius: 9px;
+  background: var(--rd-tone);
+  font-size: min(0.875rem, 3.9vw);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+/* Días del mes anterior o siguiente */
+.rd-day.is-outside {
+  opacity: 0.5;
+}
+.rd-day b {
+  display: block;
+  font-size: min(1.3125rem, 6.6vw);
+  font-weight: 800;
+  line-height: 1.12;
+}
+.rd-day[aria-current] b {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  border-radius: 11px;
+  background: var(--rd-ink);
+  color: var(--rd-dark);
+}
+.rd-day .rd-time {
+  font-size: min(0.9375rem, 4.2vw);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+/* Un turno que cruza la medianoche une sus cuadros */
+.rd-day.is-entry,
+.rd-day.is-onDuty {
+  margin-right: 0;
+  border-right: 0;
+  border-radius: 9px 0 0 9px;
+}
+.rd-day.is-exit {
+  margin-left: 0;
+  border-left: 0;
+  border-radius: 0 9px 9px 0;
+}
+.rd-day.is-onDuty {
+  margin-left: 0;
+  border-left: 0;
+  border-radius: 0;
+}
+.rd-strip {
+  position: relative;
+  height: 10px;
+  margin: 1px 0;
+  border-block: 1.5px solid var(--rd-gray);
+  background: var(--rd-asphalt);
+}
+.rd-strip span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(100% / 7);
+  background: var(--rd-asphalt);
+  opacity: 0.5;
+}
+.rd-strip i {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  border: 1.5px solid var(--rd-ink);
+  border-radius: 2px;
+}
+.rd-month > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.875rem;
+  padding: 0 0.5rem 0 0.75rem;
+  font-size: min(1.0625rem, 4.6vw);
+  white-space: nowrap;
+}
+.rd-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.rd-legend .rd-plate {
+  font-size: 1em;
+}
+.rd-month > footer .rd-btn {
+  min-height: 2.75rem;
+}
+
+/* ─── Botones ─────────────────────────────────────────────────────────────── */
+.rd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 4px 0.75rem 0;
+  border: 2px solid var(--rd-line);
+  border-radius: 12px;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  text-align: center;
+}
+.rd-btn.is-main {
+  border-color: var(--rd-amber);
+  background: var(--rd-amber);
+  color: var(--rd-dark);
+}
+.rd-btn.is-small {
+  width: auto;
+  min-width: 3.25rem;
+  min-height: 2.875rem;
+  padding-inline: 0.5rem;
+  border-radius: 10px;
+  font-size: min(1rem, 4.1vw);
+  font-weight: 700;
+}
+.rd-btn:active,
+.rd-tabs a:active,
+.rd-options button:active {
+  filter: brightness(1.2);
+}
+
+/* ─── Buscar ──────────────────────────────────────────────────────────────── */
+.rd-detail {
+  margin: 0.4375rem -1rem 0.625rem;
+  padding: 0.5625rem 1rem 0;
+  border-top: 2px solid var(--rd-line);
+}
+.rd-detail b {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.rd-find .rd-panel {
+  padding-inline: 0.875rem;
+}
+.rd-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.375rem;
+}
+.rd-wheels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  overflow: hidden;
+  border: 2px solid var(--rd-line);
+  border-radius: 12px;
+  background: linear-gradient(var(--rd-amber), var(--rd-amber)) center / 100% 3rem no-repeat
+    var(--rd-asphalt);
+}
+.rd-wheels.is-two {
+  grid-template-columns: 1fr 1fr;
+}
+.rd-wheel > div {
+  height: 15rem;
+  overflow-y: scroll;
+  overscroll-behavior: contain;
+  padding: 6rem 0;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+.rd-wheel > div:focus-visible {
+  outline-offset: -4px;
+}
+.rd-wheel > div > div {
+  height: 3rem;
+  padding-top: 4px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  line-height: calc(3rem - 4px);
+  scroll-snap-align: center;
+  text-align: center;
+}
+.rd-wheel .is-on {
+  color: var(--rd-dark);
+  font-size: min(1.625rem, 6.8vw);
+  font-weight: 800;
+}
+
+/* ─── Mi turno y formularios ──────────────────────────────────────────────── */
+.rd-panel dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding-top: 3px;
+  font-size: 1.125rem;
+}
+.rd-panel dl > div + div {
+  border-top: 1.5px solid var(--rd-gray);
+}
+.rd-panel dd {
+  font-weight: 800;
+  text-align: right;
+}
+.rd-swatch {
+  display: block;
+  width: 4rem;
+  height: 18px;
+  border: 1.5px solid var(--rd-ink);
+  border-radius: 3px;
+}
+.rd-legal {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.rd-legal a {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  text-decoration: underline;
+}
+.rd-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.rd-options {
+  display: flex;
+  gap: 0.375rem;
+}
+.rd-options.is-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.rd-options button {
+  flex: 1;
+  min-height: 2.875rem;
+  padding-top: 4px;
+  border: 2px solid var(--rd-gray);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.rd-options.is-grid button {
+  min-height: 3.25rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.rd-options [aria-pressed='true'] {
+  border-color: var(--rd-ink);
+  background: var(--rd-ink);
+  color: var(--rd-dark);
+}
+.rd-header {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0.5rem 0.375rem 0.375rem;
+  background: var(--rd-sky);
+}
+.rd-header button {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+}
+.rd-header h1 {
+  padding-top: 4px;
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.rd-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.125rem;
+  padding: 0.75rem 1.125rem 1rem;
+}
+.rd-stepper {
+  display: flex;
+  gap: 0.5rem;
+}
+.rd-stepper > button {
+  display: grid;
+  width: 3.5rem;
+  border: 2px solid var(--rd-line);
+  border-radius: 10px;
+  background: var(--rd-asphalt);
+  place-items: center;
+}
+.rd-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0 0.5rem;
+  border: 2px solid var(--rd-line);
+  border-radius: 10px;
+  background: var(--rd-asphalt);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.rd-stepper .rd-field {
+  font-size: 1.5rem;
+}
+.rd-field span {
+  padding-top: 4px;
+}
+.rd-field:focus-within {
+  outline: 3px solid var(--rd-ink);
+  outline-offset: 2px;
+}
+/* El campo del sistema cubre el recuadro: al tocarlo abre el reloj o el calendario */
+.rd-field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0;
+}
+.rd-help {
+  margin-top: 0.375rem;
+  font-size: 1rem;
+}
+.rd-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.rd-numbers input {
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: 0.25rem;
+  padding: 4px 0.75rem 0;
+  border: 2px solid var(--rd-line);
+  border-radius: 10px;
+  background: var(--rd-asphalt);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.rd-numbers [aria-invalid='true'] {
+  border-color: #ff9d85;
+}
+.rd-error {
+  margin-top: 0.5rem;
+  color: #ffb3a0;
+}
+.rd-swatches {
+  display: flex;
+  gap: 0.5rem;
+}
+.rd-swatches button {
+  display: grid;
+  flex: 1;
+  min-height: 2.875rem;
+  border: 2px solid var(--rd-gray);
+  border-radius: 10px;
+  background: var(--rd-asphalt);
+  place-items: center;
+}
+.rd-swatches [aria-pressed='true'] {
+  border: 4px solid var(--rd-ink);
+}
+.rd-swatches i {
+  width: 70%;
+  height: 16px;
+  border: 1.5px solid var(--rd-ink);
+  border-radius: 3px;
+}
+.rd-cards {
+  display: grid;
+  gap: 5px;
+}
+.rd-cards li {
+  min-width: 0;
+  padding: 9px 0 6px;
+  border: 2px solid var(--rd-line);
+  border-radius: 12px;
+  background: var(--rd-tone);
+  font-size: min(1.0625rem, 4.4vw);
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+}
+.rd-sign .rd-cards {
+  margin-top: 0.625rem;
+}
+.rd-save {
+  position: sticky;
+  bottom: 0;
+  padding: 0.5rem 1.125rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--rd-ground);
+}
+
+/* ─── Texto corrido ───────────────────────────────────────────────────────── */
+.rd-text {
+  line-height: 1.3;
+}
+.rd-text h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.rd-text section a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+.rd-text .rd-btn {
+  margin-top: auto;
+}
+
+.rd-example.is-inset {
+  margin: 0;
+}
+
+/* ─── Elegir entre turnos guardados y pantalla de error ───────────────────── */
+.rd-choose section {
+  display: grid;
+  gap: 0.5rem;
+}
+.rd-choose h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.rd-failed {
+  min-height: 100dvh;
+  justify-content: center;
+}
+
+/* ─── Hoja inferior ───────────────────────────────────────────────────────── */
+.rd-sheet {
+  width: min(100%, 30rem);
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto auto 0;
+  border-top: 3px solid var(--rd-line);
+  border-radius: 22px 22px 0 0;
+  background: var(--rd-ground);
+  color: var(--rd-ink);
+}
+.rd-sheet::backdrop {
+  background: #0d151cb8;
+}
+.rd-sheet > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+.rd-sheet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rd-sheet h2 {
+  outline: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.rd-sheet header button {
+  display: grid;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  margin-right: -0.625rem;
+  place-items: center;
+}
