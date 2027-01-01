@@ -470,3 +470,9 @@ Incrementar el número de la última entrada. No reordenar entradas existentes.
 **Alternativas:** Dejar el repo sin licencia; conservar los flujos con la acción fijada por commit.
 **Razón:** Sin licencia nadie tiene permiso claro de reutilizar el código. Los flujos casi no se usaban y necesitaban una credencial.
 **Consecuencias:** Las revisiones con IA se hacen antes de subir los cambios, fuera de GitHub Actions.
+
+### D-060 — Agentes y skills en un solo lugar
+**Decisión:** Se borra `agents/`, con copias anteriores de lo que vive en `.claude/agents/` y `.claude/skills/`, y la guía de cambios visuales, que describía un flujo en desuso.
+**Alternativas:** Conservarlas con una nota.
+**Razón:** Dos copias distintas de lo mismo confunden a quien lee el repo y a los agentes.
+**Consecuencias:** D-020 y D-021 se leen ahora sobre `.claude/`. Las versiones anteriores siguen en el historial.

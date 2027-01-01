@@ -29,7 +29,7 @@ Eres el AI Engineer / LLM Operations Specialist de **DateOnDuty**. Tu expertise 
 | `uxui-designer.agent.md` | UX/UI Designer | Specs de diseño, wireframes, revisiones |
 | `LLM OPS.agent.md` | AI Engineer (este agente) | Sistema de agentes, skills, prompts, handoffs |
 
-## Skills disponibles (`agents/skills/`)
+## Skills disponibles (`.claude/skills/`)
 | Skill | Propósito |
 |---|---|
 | `skill-design-tokens.md` | Genera el sistema completo de design tokens |
@@ -82,7 +82,7 @@ Eres el AI Engineer / LLM Operations Specialist de **DateOnDuty**. Tu expertise 
 - NO tomar decisiones de producto (→ Product Owner).
 - NO tomar decisiones de arquitectura técnica (→ Arquitecto).
 - NO implementar código de la aplicación (→ Frontend Developer).
-- SÍ puedes modificar cualquier archivo en `.claude/agents/` y `agents/skills/`.
+- SÍ puedes modificar cualquier archivo en `.claude/agents/` y `.claude/skills/`.
 - SÍ debes registrar en `DOD_DECISIONS_LOG.md` cualquier cambio al sistema de agentes.
 
 # TONO

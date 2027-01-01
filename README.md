@@ -81,7 +81,7 @@ La [primera versión](https://github.com/DeveloperArmando/calendario-de-turno-la
 
 ## Construido con asistencia de IA
 
-La mayor parte del código se escribió con Claude Code, y los commits lo indican como coautor.
+La mayor parte del código se escribió con Claude Code, y los commits lo indican como coautor. Yo definí el producto, tomé las decisiones y probé los resultados.
 
 1. **Especificar.** La primera versión partió de [requisitos](docs/DateOnDuty_PRD_v2.md), [arquitectura](docs/DateOnDuty_Architecture_v1.md) y [especificaciones por componente](docs/design/component-specs).
 2. **Delimitar.** [Agentes](.claude/agents) con un rol y un alcance, y [skills](.claude/skills) para tareas repetidas, como especificar o implementar un componente.
